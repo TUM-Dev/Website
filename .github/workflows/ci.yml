@@ -12,9 +12,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Setup Biome
+        # No version: setup-biome reads it from package.json/pnpm-lock.yaml, so CI
+        # uses the same Biome as `pnpm lint` and Renovate bumps both together.
         uses: biomejs/setup-biome@v2
-        with:
-          version: latest
       - name: Run Biome
         run: biome ci .
 
