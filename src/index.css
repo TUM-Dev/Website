@@ -1,172 +1,166 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-background: var(--background);
-  --color-border: var(--border);
-
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-
-  --color-foreground: var(--foreground);
-  --color-input: var(--input);
-
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-
-  --color-ring: var(--ring);
-
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar: var(--sidebar-background);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-ring: var(--sidebar-ring);
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
-}
-
 /*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
+  Design tokens. One accent (TUM blue), one dark band (TUM navy), neutrals.
+  Surfaces are separated by background colour, never by borders.
 */
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
+@theme {
+	--font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-@utility text-balance {
-  text-wrap: balance;
-}
+	--radius-card: 22px;
+	--radius-tile: 14px;
 
-@layer utilities {
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-  }
+	--color-page: var(--page);
+	--color-surface: var(--surface);
+	--color-tile: var(--tile);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-brand: var(--brand);
+	--color-brand-ink: var(--brand-ink);
+	--color-brand-soft: var(--brand-soft);
+	--color-band: var(--band);
+	--color-band-2: var(--band-2);
+	--color-band-ink: var(--band-ink);
+	--color-band-figure: var(--band-figure);
+	--color-accent-hi: var(--accent-hi);
+	--color-accent-ink: var(--accent-ink);
+
+	/* shadcn compatibility (dialog etc.) */
+	--color-background: var(--surface);
+	--color-foreground: var(--ink);
+	--color-border: transparent;
+	--color-muted-foreground: var(--ink-3);
+	--color-accent: var(--tile);
+	--color-ring: var(--brand);
+
+	--animate-accordion-down: accordion-down 0.2s ease-out;
+	--animate-accordion-up: accordion-up 0.2s ease-out;
+	@keyframes accordion-down {
+		from {
+			height: 0;
+		}
+		to {
+			height: var(--radix-accordion-content-height);
+		}
+	}
+	@keyframes accordion-up {
+		from {
+			height: var(--radix-accordion-content-height);
+		}
+		to {
+			height: 0;
+		}
+	}
 }
 
 @layer base {
 	:root {
-		--background: hsl(0 0% 100%);
-		--foreground: hsl(0 0% 3.9%);
-		--card: hsl(0 0% 100%);
-		--card-foreground: hsl(0 0% 3.9%);
-		--popover: hsl(0 0% 100%);
-		--popover-foreground: hsl(0 0% 3.9%);
-		--primary: hsl(0 0% 9%);
-		--primary-foreground: hsl(0 0% 98%);
-		--secondary: hsl(0 0% 96.1%);
-		--secondary-foreground: hsl(0 0% 9%);
-		--muted: hsl(0 0% 96.1%);
-		--muted-foreground: hsl(0 0% 45.1%);
-		--accent: hsl(0 0% 96.1%);
-		--accent-foreground: hsl(0 0% 9%);
-		--destructive: hsl(0 84.2% 60.2%);
-		--destructive-foreground: hsl(0 0% 98%);
-		--border: hsl(0 0% 89.8%);
-		--input: hsl(0 0% 89.8%);
-		--ring: hsl(0 0% 3.9%);
-		--radius: 0.5rem;
-		--sidebar-background: hsl(0 0% 98%);
-		--sidebar-foreground: hsl(240 5.3% 26.1%);
-		--sidebar-primary: hsl(240 5.9% 10%);
-		--sidebar-primary-foreground: hsl(0 0% 98%);
-		--sidebar-accent: hsl(240 4.8% 95.9%);
-		--sidebar-accent-foreground: hsl(240 5.9% 10%);
-		--sidebar-border: hsl(220 13% 91%);
-		--sidebar-ring: hsl(217.2 91.2% 59.8%);
+		--page: #eef0f3;
+		--surface: #ffffff;
+		--tile: #f3f5f8;
+		--ink: #0d1520;
+		--ink-2: #3b4655;
+		--ink-3: #5c6675;
+		--brand: #3070b3; /* TUM blue */
+		--brand-ink: #24609e; /* blue for text on light surfaces (AA) */
+		--brand-soft: #e3edf8;
+		--band: #072140; /* TUM dark blue */
+		--band-2: #0e2e55;
+		--band-ink: #c8d6e8;
+		--band-figure: #ffb800;
+		--accent-hi: #ffb800; /* the one highlight colour */
+		--accent-ink: #072140; /* text on the highlight */
+		color-scheme: light;
 	}
 	.dark {
-		--background: hsl(0 0% 3.9%);
-		--foreground: hsl(0 0% 98%);
-		--card: hsl(0 0% 3.9%);
-		--card-foreground: hsl(0 0% 98%);
-		--popover: hsl(0 0% 3.9%);
-		--popover-foreground: hsl(0 0% 98%);
-		--primary: hsl(0 0% 98%);
-		--primary-foreground: hsl(0 0% 9%);
-		--secondary: hsl(0 0% 14.9%);
-		--secondary-foreground: hsl(0 0% 98%);
-		--muted: hsl(0 0% 14.9%);
-		--muted-foreground: hsl(0 0% 63.9%);
-		--accent: hsl(0 0% 14.9%);
-		--accent-foreground: hsl(0 0% 98%);
-		--destructive: hsl(0 62.8% 30.6%);
-		--destructive-foreground: hsl(0 0% 98%);
-		--border: hsl(0 0% 14.9%);
-		--input: hsl(0 0% 14.9%);
-		--ring: hsl(0 0% 83.1%);
-		--sidebar-background: hsl(240 5.9% 10%);
-		--sidebar-foreground: hsl(240 4.8% 95.9%);
-		--sidebar-primary: hsl(224.3 76.3% 48%);
-		--sidebar-primary-foreground: hsl(0 0% 100%);
-		--sidebar-accent: hsl(240 3.7% 15.9%);
-		--sidebar-accent-foreground: hsl(240 4.8% 95.9%);
-		--sidebar-border: hsl(240 3.7% 15.9%);
-		--sidebar-ring: hsl(217.2 91.2% 59.8%);
+		--page: #0b0f16;
+		--surface: #141922;
+		--tile: #1c232e;
+		--ink: #eef2f7;
+		--ink-2: #b9c2ce;
+		--ink-3: #8a94a3;
+		--brand: #3474b8;
+		--brand-ink: #8ab8ee;
+		--brand-soft: #172a42;
+		--band: #121c2c;
+		--band-2: #1d2a3e;
+		--band-ink: #c3d1e4;
+		--band-figure: #ffb800;
+		--accent-hi: #ffb800;
+		--accent-ink: #072140;
+		color-scheme: dark;
+	}
+
+	* {
+		border-color: transparent;
+	}
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply bg-page text-ink font-sans antialiased;
+		font-feature-settings: "cv11", "ss01";
+	}
+	h1,
+	h2,
+	h3,
+	h4 {
+		@apply font-display text-ink;
+		letter-spacing: -0.005em;
+		text-wrap: balance;
+		hyphens: auto;
+		overflow-wrap: break-word;
+		word-spacing: 0.06em; /* Manrope's bold word spaces are very tight */
+	}
+	h1,
+	h2 {
+		letter-spacing: -0.025em;
+	}
+	::selection {
+		background: var(--brand);
+		color: white;
+	}
+	:focus-visible {
+		outline: 2px solid var(--brand);
+		outline-offset: 3px;
+		border-radius: 6px;
 	}
 }
 
-@layer base {
-	* {
-		@apply border-border;
+@utility text-balance {
+	text-wrap: balance;
+}
+@utility text-pretty {
+	text-wrap: pretty;
+}
+/* links inside long-form legal text */
+@utility prose-links {
+	& a {
+		overflow-wrap: anywhere;
+		color: var(--brand-ink);
+		font-weight: 500;
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
-	body {
-		@apply bg-background text-foreground;
+}
+
+/* screenshots of light UIs are dimmed a little in dark mode */
+@utility shot {
+	.dark & {
+		filter: brightness(0.78);
 	}
+}
+
+@utility num {
+	font-family: var(--font-mono);
+	font-feature-settings: "zero", "tnum";
+	letter-spacing: -0.02em;
 }

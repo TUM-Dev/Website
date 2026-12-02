@@ -1,79 +1,90 @@
-import { Mail } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { Logo } from "./logos/logo";
+import { Btn, Container } from "./site";
 import { ThemeToggle } from "./theme-toggle";
 
-const navLinkClassName = (isActive: boolean) =>
+const NAV = [
+	{ label: "Projekte", to: "/mitmachen" },
+	{ label: "Campus App", to: "/apps" },
+	{ label: "Über uns", to: "/about" },
+	{ label: "Verein", to: "/verein-beitreten" },
+	{ label: "Kontakt", to: "/contact" },
+];
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
 	cn(
-		"dark:text-gray-300 text-gray-600 hover:underline underline-offset-2",
-		isActive && "underline font-semibold dark:text-white text-gray-900",
+		"rounded-full px-3.5 py-2 text-[15px] font-medium transition-colors",
+		isActive ? "bg-tile text-ink" : "text-ink-2 hover:bg-tile hover:text-ink",
 	);
 
 export const Header = () => {
+	const [open, setOpen] = useState(false);
 	const location = useLocation();
+
+	// close the mobile menu on navigation
+	// biome-ignore lint/correctness/useExhaustiveDependencies: run on route change
+	useEffect(() => setOpen(false), [location.pathname]);
+
 	return (
-		<header className="border-b sticky top-0 z-50 dark:bg-slate-900/90 dark:backdrop-blur-xs dark:border-slate-700 bg-white/80 backdrop-blur-xs">
-			<div className="container mx-auto px-4 py-4">
-				<div className="flex items-center justify-between">
-					<Link className="flex items-center space-x-3" to="/">
-						<Logo height={50} />
-					</Link>
-					<div className="flex items-center space-x-3">
-						<Button
-							asChild
-							className={navLinkClassName(location.pathname === "/")}
-							size="sm"
-							variant="ghost"
-						>
-							<Link to="/">Der Verein</Link>
-						</Button>
-						<Button
-							asChild
-							className={navLinkClassName(location.pathname === "/about")}
-							size="sm"
-							variant="ghost"
-						>
-							<Link to="/about">Über uns</Link>
-						</Button>
-						<Button
-							asChild
-							className={cn(navLinkClassName(location.pathname === "/apps"), "hidden sm:flex")}
-							size="sm"
-							variant="ghost"
-						>
-							<Link to="/apps">Campus App</Link>
-						</Button>
-						<Button
-							asChild
-							className={cn(navLinkClassName(location.pathname === "/mitmachen"), "hidden sm:flex")}
-							size="sm"
-							variant="ghost"
-						>
-							<Link to="/mitmachen">Mitmachen</Link>
-						</Button>
-						<Button
-							asChild
-							className={cn(navLinkClassName(location.pathname === "/verein-beitreten"), "hidden sm:flex")}
-							size="sm"
-							variant="ghost"
-						>
-							<Link to="/verein-beitreten">Verein beitreten</Link>
-						</Button>
-						<ThemeToggle />
-						<Button
-							asChild
-							className="text-white dark:bg-blue-600 dark:hover:bg-blue-700 bg-blue-600 hover:bg-blue-700 hidden lg:flex"
-						>
-							<Link to="/contact">
-								<Mail className="w-4 h-4 mr-2" />
-								Kontakt
-							</Link>
-						</Button>
-					</div>
+		<header className="sticky top-0 z-50 bg-surface/85 backdrop-blur-md">
+			<Container className="flex h-16 items-center justify-between gap-4">
+				<Link aria-label="Open Source @ TUM – Startseite" className="shrink-0" to="/">
+					<Logo height={44} />
+				</Link>
+				<nav aria-label="Hauptnavigation" className="hidden items-center gap-1 lg:flex">
+					{NAV.map((item) => (
+						<NavLink className={navLinkClass} key={item.to} to={item.to}>
+							{item.label}
+						</NavLink>
+					))}
+				</nav>
+				<div className="flex items-center gap-2">
+					<ThemeToggle />
+					<Btn className="hidden min-h-10 px-4 sm:inline-flex" to="/#einstieg">
+						Mitmachen
+					</Btn>
+					<button
+						aria-controls="mobile-nav"
+						aria-expanded={open}
+						aria-label={open ? "Menü schließen" : "Menü öffnen"}
+						className="inline-flex size-10 items-center justify-center rounded-full bg-tile text-ink lg:hidden"
+						onClick={() => setOpen((o) => !o)}
+						type="button"
+					>
+						{open ? <X className="size-5" /> : <Menu className="size-5" />}
+					</button>
 				</div>
-			</div>
+			</Container>
+			{open && (
+				<nav
+					aria-label="Hauptnavigation"
+					className="bg-surface pb-6 lg:hidden"
+					id="mobile-nav"
+				>
+					<Container className="grid gap-1">
+						{NAV.map((item) => (
+							<NavLink
+								className={({ isActive }) =>
+									cn(
+										"rounded-tile px-4 py-3 text-lg font-semibold font-display",
+										isActive ? "bg-tile text-ink" : "text-ink-2",
+									)
+								}
+								key={item.to}
+								to={item.to}
+							>
+								{item.label}
+							</NavLink>
+						))}
+						<Btn className="mt-3 w-full" to="/#einstieg">
+							Mitmachen
+						</Btn>
+					</Container>
+				</nav>
+			)}
 		</header>
 	);
 };

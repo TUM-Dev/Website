@@ -1,591 +1,398 @@
 import {
-	Calendar,
-	CalendarIcon,
-	Code,
-	HeartHandshake,
-	Lightbulb,
+	ArrowRight,
+	ArrowUpRight,
+	CircleDot,
+	Clock,
+	Laptop,
 	Mail,
 	MapPin,
-	Users,
-	Users2,
+	Sparkles,
+	Star,
 } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Link } from "react-router-dom";
-import { GithubIcon } from "@/components/ui/github-icon";
-import { Event, type EventProps } from "@/components/event";
-import type { MemberProps } from "@/components/member";
-import { Member } from "@/components/member";
-import type { SlideShowItem } from "@/components/slideshow";
-import { Slideshow } from "@/components/slideshow";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
-import {
-	Card,
-	CardDescription,
-	CardHeader,
-	CardTitle,
-} from "@/components/ui/card";
-import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
-	DialogTrigger,
-} from "@/components/ui/dialog";
+import { EventRow, PersonTile, PhoneShot, Screenshot } from "@/components/blocks";
+import { Btn, Card, CtaBand, Eyebrow, Hero, LINKS, Pill, Section } from "@/components/site";
+import { PROJECTS, type Project, repoDescription } from "@/data/projects";
+import { type Repo, type TeamEvent, useEvents, useRepos } from "@/data/remote";
+import { GALLERY, TEAM } from "@/data/team";
+import { cn } from "@/lib/utils";
 
-const PAST_EVENTS_PREVIEW_COUNT = 2;
-const PAST_EVENTS_OVERLAY_RANGE_MS = 365 * 24 * 60 * 60 * 1000;
+const HERO_PHOTOS = [
+	{ alt: "Das Team abends im Park", src: "/events/tunix25.webp" },
+	{ alt: "Team beim Aufbau von Servern", src: "/events/server-bau24.webp" },
+	{ alt: "Team-Dinner nach dem Treffen", src: "/events/mc-donalds24.webp" },
+];
 
-function eventsSection(isLoading: boolean, error: string | null, events: EventProps[]): React.ReactElement {
-	const now = Date.now();
-
-	// Conditional rendering for loading, error, and no events
-	if (isLoading) {
-		return <div className="text-center py-20">Loading events...</div>;
-	}
-
-	if (error) {
-		return <div className="text-center py-20 text-red-500">Error: Could not load events.</div>;
-	}
-
-	if (events.length === 0) {
-		return <div className="text-center py-20 dark:text-gray-300">No scheduled events found.</div>;
-	}
-
-	// Most recent past event first
-	const pastEvents = events
-		.filter((event) => event.endTimestamp < now)
-		.sort((a, b) => b.startTimestamp - a.startTimestamp);
-	const recentPastEvents = pastEvents.slice(0, PAST_EVENTS_PREVIEW_COUNT);
-	const pastYearEvents = pastEvents.filter(
-		(event) => event.startTimestamp >= now - PAST_EVENTS_OVERLAY_RANGE_MS,
+function HeroPhotos() {
+	return (
+		<div className="relative grid grid-cols-5 gap-3 sm:grid-rows-2">
+			<span className="absolute -top-3 left-4 z-10 -rotate-3 rounded-full bg-accent-hi px-4 py-2 font-display text-sm font-extrabold text-accent-ink shadow-lg sm:-top-4 sm:-left-3">
+				Einsteiger:innen willkommen
+			</span>
+			<img
+				alt={HERO_PHOTOS[0].alt}
+				className="col-span-5 row-span-1 aspect-[16/8] h-full w-full rounded-card object-cover sm:col-span-3 sm:row-span-2 sm:aspect-auto"
+				src={HERO_PHOTOS[0].src}
+			/>
+			{HERO_PHOTOS.slice(1).map((p) => (
+				<img
+					alt={p.alt}
+					className="col-span-5 hidden aspect-[4/3] h-full w-full rounded-tile object-cover sm:col-span-2 sm:block"
+					key={p.src}
+					src={p.src}
+				/>
+			))}
+		</div>
 	);
-	const hasMorePastEvents = pastEvents.length > PAST_EVENTS_PREVIEW_COUNT;
+}
 
-	const futureEvents = events.filter((event) => event.endTimestamp >= now);
-
-	return <>
-		{/* Past Events */}
-		<div className="space-y-4">
-			<h3 className="text-xl font-semibold dark:text-white text-gray-900 mb-4 flex items-center">
-				<Users2 className="w-5 h-5 mr-2 dark:text-blue-400 text-blue-500" />
-				Vergangene Treffen
-			</h3>
-			{recentPastEvents.map((event) => (
-				<Event key={event.title + event.startTimestamp} {...event} />
-			))}
-			{hasMorePastEvents && (
-				<Dialog>
-					<DialogTrigger asChild>
-						<Button className="w-full" variant="outline">
-							Weitere vergangene Events anzeigen
-						</Button>
-					</DialogTrigger>
-					<DialogContent className="max-h-[80vh] overflow-y-auto">
-						<DialogHeader>
-							<DialogTitle>Vergangene Events (letztes Jahr)</DialogTitle>
-						</DialogHeader>
-						<div className="space-y-4">
-							{pastYearEvents.map((event) => (
-								<Event key={event.title + event.startTimestamp} {...event} />
-							))}
-						</div>
-					</DialogContent>
-				</Dialog>
+function ProjectCard({ project, repo, wide }: { project: Project; repo?: Repo; wide?: boolean }) {
+	const { resolvedTheme } = useTheme();
+	const src =
+		resolvedTheme === "dark" && project.image.dark ? project.image.dark : project.image.light;
+	const phone = project.repo === "campus_flutter";
+	return (
+		<a
+			className={cn(
+				"group flex flex-col overflow-hidden rounded-card bg-surface transition-transform hover:-translate-y-0.5",
+				wide && "md:col-span-2 md:flex-row",
 			)}
-		</div>
+			href={repo?.url ?? `https://github.com/TUM-Dev/${project.repo}`}
+			rel="noopener noreferrer"
+			target="_blank"
+		>
+			<div
+				className={cn(
+					"relative m-3 mb-0 overflow-hidden rounded-tile bg-tile",
+					wide ? "aspect-[16/11] md:m-3 md:mr-0 md:aspect-auto md:w-[58%]" : "aspect-[16/10]",
+				)}
+			>
+				{phone ? (
+					<PhoneShot className="absolute top-6 left-1/2 w-[44%] -translate-x-1/2" />
+				) : (
+					<div className="absolute inset-x-4 top-4 sm:inset-x-6 sm:top-6">
+						<Screenshot alt={project.image.alt} src={src} trimTop={project.image.trimTop} />
+					</div>
+				)}
+			</div>
+			<div className={cn("flex flex-1 flex-col p-6 sm:p-7", wide && "md:justify-center md:p-10")}>
+				<p className="text-sm font-medium text-ink-3">{project.tagline}</p>
+				<h3 className={cn("mt-1 font-extrabold", wide ? "text-3xl sm:text-4xl" : "text-2xl")}>
+					{project.name}
+				</h3>
+				<p className="mt-3 leading-relaxed text-pretty text-ink-2">{project.what}</p>
+				<div className="mt-5 flex flex-wrap gap-2">
+					{project.stack.map((s) => (
+						<Pill key={s}>{s}</Pill>
+					))}
+				</div>
+				<div className="mt-auto flex items-center justify-between gap-4 pt-6">
+					{repo ? (
+						<span className="num flex gap-4 text-sm text-ink-2">
+							<span className="flex items-center gap-1.5">
+								<Star className="size-4" /> {repo.stars}
+							</span>
+							<span className="flex items-center gap-1.5">
+								<CircleDot className="size-4" /> {repo.openIssues} Issues
+							</span>
+						</span>
+					) : (
+						<span />
+					)}
+					<span className="flex items-center gap-1 text-sm font-semibold text-brand-ink">
+						Code <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+					</span>
+				</div>
+			</div>
+		</a>
+	);
+}
 
-		{/* Future Events */}
-		<div className="space-y-4">
-			<h3 className="text-xl font-semibold dark:text-white text-gray-900 mb-4 flex items-center">
-				<CalendarIcon className="w-5 h-5 mr-2 text-blue-400" />
-				Kommende Events
-			</h3>
-			{futureEvents.map((event) => (
-				<Event key={event.title + event.startTimestamp} {...event} />
+function MoreRepos({ repos }: { repos: Repo[] }) {
+	return (
+		<div className="flex flex-col rounded-card bg-surface p-6 sm:p-8 md:col-span-2">
+			<div className="flex flex-wrap items-end justify-between gap-4">
+				<div>
+					<p className="text-sm font-medium text-ink-3">Kleiner, aber genauso offen</p>
+					<h3 className="mt-1 text-2xl font-extrabold">Und noch mehr</h3>
+				</div>
+				<Link className="flex items-center gap-1 text-sm font-semibold text-brand-ink hover:underline" to="/mitmachen">
+					Alle mit offenen Issues <ArrowRight className="size-4" />
+				</Link>
+			</div>
+			<ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+				{(repos.length ? repos : Array.from({ length: 6 }, () => null)).slice(0, 6).map((r, i) =>
+					r ? (
+						<li key={r.name}>
+							<a
+								className="group flex h-full flex-col rounded-tile bg-tile p-4 transition-colors hover:bg-brand-soft"
+								href={r.url}
+								rel="noopener noreferrer"
+								target="_blank"
+							>
+								<span className="flex items-center justify-between gap-2">
+									<span className="truncate font-display font-bold text-ink">{r.name}</span>
+									{r.language && <span className="num shrink-0 text-xs text-ink-3">{r.language}</span>}
+								</span>
+								<span className="mt-1 text-sm text-ink-2">{repoDescription(r.name, r.description)}</span>
+							</a>
+						</li>
+					) : (
+						// biome-ignore lint/suspicious/noArrayIndexKey: static skeletons
+						<li className="h-20 animate-pulse rounded-tile bg-tile" key={i} />
+					),
+				)}
+			</ul>
+		</div>
+	);
+}
+
+const STEPS = [
+	{
+		body: "Bei der Coding Night sitzen wir zusammen, bauen an unseren Projekten und helfen uns gegenseitig. Einsteiger:innen sind ausdrücklich willkommen.",
+		title: "Komm vorbei",
+	},
+	{
+		body: "Alles liegt offen auf GitHub. Wir suchen mit dir ein erstes Issue, das zu dir passt – egal ob Rust, Go, Flutter oder Web.",
+		title: "Such dir ein Issue",
+	},
+	{
+		body: "Nach dem Review landet dein Code in Apps, die Studierende jeden Tag benutzen. Mehr Praxis bekommst du in keiner Vorlesung.",
+		title: "Bring es live",
+	},
+];
+
+const CODING_NIGHT_FACTS = [
+	{ icon: Clock, text: "Abends, meist 19–22 Uhr" },
+	{ icon: MapPin, text: "Karlstraße 45, 5. Stock" },
+	{ icon: Laptop, text: "Laptop mitbringen – Projekt, Bug oder Idee" },
+	{ icon: Sparkles, text: "Keine Agenda, keine Anmeldung, Einsteiger:innen willkommen" },
+];
+
+function Events() {
+	const events = useEvents();
+	const now = Date.now();
+	const list: TeamEvent[] = events.status === "ok" ? events.data : [];
+	const upcoming = list.filter((e) => e.endTimestamp >= now);
+	const past = list.filter((e) => e.endTimestamp < now).reverse().slice(0, 3);
+	return (
+		<div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.15fr_1fr] lg:gap-6">
+			<Card className="min-w-0">
+				<Eyebrow>{upcoming.length > 0 ? "als nächstes" : "coding night"}</Eyebrow>
+				{upcoming.length > 0 && (
+					<div className="mt-5 space-y-3">
+						{upcoming.slice(0, 2).map((e) => (
+							<EventRow event={e} key={e.title + e.startTimestamp} upcoming />
+						))}
+					</div>
+				)}
+				<h3 className="mt-5 text-2xl font-bold">
+					{upcoming.length > 0 ? "So läuft eine Coding Night" : "Einfach vorbeikommen"}
+				</h3>
+				<ul className="mt-5 grid gap-2 sm:grid-cols-2">
+					{CODING_NIGHT_FACTS.map((f) => (
+						<li className="flex items-start gap-3 rounded-tile bg-tile p-4" key={f.text}>
+							<f.icon className="mt-0.5 size-5 shrink-0 text-ink-2" strokeWidth={1.75} />
+							<span className="text-[15px] leading-snug text-ink">{f.text}</span>
+						</li>
+					))}
+				</ul>
+				<p className="mt-6 leading-relaxed text-ink-2">
+					{upcoming.length > 0
+						? "Weitere Termine kündigen wir über den Newsletter an."
+						: "Der nächste Termin steht noch nicht fest – wir kündigen ihn über den Newsletter an."}
+				</p>
+				<div className="mt-4 grid gap-3 sm:flex sm:flex-wrap">
+					<Btn href={LINKS.newsletter}>Newsletter abonnieren</Btn>
+					<Btn href={LINKS.mail} variant="secondary">
+						<Mail /> app@tum.de
+					</Btn>
+				</div>
+			</Card>
+			<Card className="min-w-0">
+				<Eyebrow>zuletzt</Eyebrow>
+				<div className="mt-5 space-y-3">
+					{events.status === "loading" &&
+						["a", "b", "c"].map((k) => (
+							<div className="h-24 animate-pulse rounded-tile bg-tile" key={k} />
+						))}
+					{events.status !== "loading" &&
+						(past.length > 0 ? (
+							past.map((e) => <EventRow event={e} key={e.title + e.startTimestamp} />)
+						) : (
+							<p className="text-ink-3">Termine konnten gerade nicht geladen werden.</p>
+						))}
+				</div>
+			</Card>
+		</div>
+	);
+}
+
+function Gallery() {
+	// first photo is large; the rest fill a tight grid
+	return (
+		<div className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
+			{GALLERY.slice(0, 8).map((p, i) => (
+				<figure
+					className={cn(
+						"group relative overflow-hidden rounded-tile bg-tile",
+						i === 0 && "col-span-2 row-span-2",
+						i === 3 && "md:col-span-2",
+					)}
+					key={p.src}
+				>
+					<img
+						alt={p.alt}
+						className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+						loading="lazy"
+						src={p.src}
+					/>
+					<figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pt-16 pb-3.5 text-sm leading-snug font-semibold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.6)]">
+						{p.caption}
+					</figcaption>
+				</figure>
 			))}
 		</div>
-	</>
+	);
 }
 
 export default function HomePage() {
-	// Define the URL for the JSON data
-	const eventsUrl = "https://raw.githubusercontent.com/TUM-Dev/Website/refs/heads/event-data/scheduled_events.json";
-
-	// Use state to manage the events data and a loading state
-	const [events, setEvents] = useState<EventProps[]>([]);
-	const [isLoading, setIsLoading] = useState(true);
-	const [error, setError] = useState<string | null>(null);
-
-	const members: readonly MemberProps[] = [
-		{
-			avatar: "/avatars/jakob.webp",
-			github: "jakobkoerber",
-			leads_project: "Campus App",
-			linkedin: "jakobkoerber",
-			name: "Jakob Körber",
-			role: "Mobile Lead",
-		},
-		{
-			avatar: "/avatars/joscha.webp",
-			github: "joschahenningsen",
-			leads_project: "Tum.live & tum.sexy",
-			linkedin: "joscha-henningsen-27728417b",
-			name: "Joscha Henningsen",
-			role: "Backend Developer",
-		},
-		{
-			avatar: "/avatars/frank.webp",
-			github: "CommanderStorm",
-			leads_project: "NavigaTUM",
-			linkedin: "frankelsinga",
-			name: "Frank Elsinga",
-			role: "GeoInformatics Lead",
-		},
-		{
-			avatar: "/avatars/florian.webp",
-			github: "FlorianDev",
-			leads_project: "Vorstand",
-			linkedin: "florian-schmidt-1965721b2",
-			name: "Florian Schmidt",
-			role: "Communication Lead",
-		},
-		{
-			avatar: "/avatars/fabian.webp",
-			github: "com8",
-			leads_project: "Thesis template",
-			name: "Fabian Sauter",
-			role: "Latex Expert",
-		},
-		{
-			avatar: "/avatars/placeholder.webp",
-			name: "Rishab Garg",
-			role: "Backend Developer",
-		},
-		{
-			avatar: "/avatars/kordian.webp",
-			github: "kordianbruck",
-			linkedin: "kordianbruck",
-			name: "Kordian Bruck",
-			role: "Lead & Sponsor",
-		},
-		{
-			avatar: "/avatars/benjamin.webp",
-			github: "Bentipa",
-			linkedin: "benjamin-pabst",
-			name: "Benjamin Pabst",
-			role: "Campus App",
-		},
-		{
-			avatar: "/avatars/gabriel.webp",
-			github: "Friendly-Banana",
-			leads_project: "Eat-api",
-			name: "Gabriel",
-			role: "Backend Developer",
-		},
-	];
-	const slideshow: readonly SlideShowItem[] = [
-		{
-			alt: "Monatliches Team Meeting",
-			caption:
-				"Einmal im monat machen wir ein Team Meeting, wo wir Ideen/Probleme besprechen und unseren Fortschritt präsentieren",
-			src: "/events/tunix25.webp",
-		},
-		{
-			alt: "Team Events",
-			caption:
-				"Hin und wieder treffen wir uns für gemeinsame Aktivitäten - hier beispielsweise beim GarNix",
-			src: "/events/garnix25.webp",
-		},
-		//{
-		//    src: "/events/hackatum.webp",
-		//    alt: "Team bei einem Hackathon",
-		//    caption: "48h Hackathon - Intensive Coding-Sessions mit Pizza und viel Kaffee",
-		//},
-		{
-			alt: "Team beim Server-Aufbau",
-			caption: "Hands-on: Gemeinsamer Aufbau von neuen Live-Streaming Servern",
-			src: "/events/server-bau24.webp",
-		},
-		{
-			alt: "Livestreaming setup für eine ",
-			caption:
-				"Hin und wieder machen wir LiveStreaming für andere Hochschulgruppen - Hier beispielsweise für den BayStuRa",
-			src: "/events/live-stream-baystura24.webp",
-		},
-		{
-			alt: "Team auf einer Konferenz",
-			caption:
-				"Gemeinsam auf einer Open Source Konferenz - Networking und neue Ideen",
-			src: "/events/fossgis25.webp",
-		},
-		{
-			alt: "Team Dinner",
-			caption: "Team Dinner - Auch abseits des Codes verstehen wir uns super",
-			src: "/events/mc-donalds24.webp",
-		},
-		{
-			alt: "TUM-Projekt Präsentation",
-			caption:
-				"TUM-Präsentationen - Hin und wieder präsentieren wir IT-Projekte. Hier beispielsweise mit unserem CIO beim iPraktikum",
-			src: "/events/ipraktikum23.webp",
-		},
-		{
-			alt: "Projekt Präsentation",
-			caption:
-				"Projekt-Präsentationen - Wir präsentieren regelmäßig unsere projekte bei diversen veranstaltungen. Hier die StudentClub Fair",
-			src: "/events/student-club-fair24.webp",
-		},
-		{
-			alt: "Projekt Präsentation",
-			caption:
-				"Projekt-Präsentationen - Wir präsentieren regelmäßig unsere projekte bei diversen veranstaltungen. Hier die StudentClub Fair",
-			src: "/events/student-club-fair25.webp",
-		},
-		{
-			alt: "Menschen vor einer Photobox, die sie gebaut haben",
-			caption:
-				"Neben code machen wir auch Veranstaltungen - hier haben wir beispielsweise die Photobox für die Unity gebaut",
-			src: "/events/photobox25.webp",
-		},
-		{
-			alt: "Sticker die wir haben",
-			caption: "Und natürlich auch Sticker",
-			src: "/events/stickers2.webp",
-		},
-		{
-			alt: "Sticker die wir haben",
-			caption: "Und mehr Sticker",
-			src: "/events/sticker.webp",
-		},
-	];
-	// Use the useEffect hook to fetch data when the component mounts
-	useEffect(() => {
-		const fetchEvents = async () => {
-			try {
-				// Fetch the JSON data from the URL
-				const response = await fetch(eventsUrl);
-				if (!response.ok) {
-					throw new Error(`HTTP error! status: ${response.status}`);
-				}
-				const data = await response.json();
-
-				// Convert timestamps from string to Date objects
-				const formattedEvents: EventProps[] = data.map((event: any) => ({
-					...event,
-					title: event.name,
-					description: event.description,
-					location: event.entity_metadata?.location || "Online", // Use optional chaining for safety
-					startTimestamp: new Date(event.scheduled_start_time).getTime(),
-					endTimestamp: new Date(event.scheduled_end_time).getTime(),
-					// Derive the type based on the name
-					type: event.name.toLowerCase().includes("coding") ? "coding" :
-						event.name.toLowerCase().includes("meeting") ? "meeting" :
-							"event"
-				}));
-
-				// Set the events state with the fetched data, sorted by start time
-				setEvents(formattedEvents.sort((a, b) => a.startTimestamp - b.startTimestamp));
-			} catch (e) {
-				// Set the error state if fetching fails
-				if (e instanceof Error) {
-					setError(e.message);
-				}
-			} finally {
-				// Set loading to false once the request is complete
-				setIsLoading(false);
-			}
-		};
-
-		fetchEvents();
-	}, []); // The empty array ensures this effect runs only once
+	const repos = useRepos();
+	const repoList = repos.status === "ok" ? repos.data.repos : [];
+	const byName = new Map(repoList.map((r) => [r.name, r]));
+	const openIssues = repoList.reduce((n, r) => n + r.openIssues, 0);
+	const pending = repos.status === "loading" ? "…" : "–";
 
 	return (
-		<div>
-			<section className="py-20 px-4">
-				<div className="container mx-auto text-center max-w-4xl">
-					<a href="https://www.sv.tum.de/sv/hochschulgruppen/" target="_blank" rel="noopener noreferrer">
-						<Badge
-							className="mb-6 px-4 py-2 dark:bg-slate-700 dark:text-gray-300 dark:hover:text-gray-900"
-							variant="secondary"
-						>
-							<MapPin className="w-4 h-4 mr-2" />
-							Hochschulgruppe an der Technischen Universität München
-						</Badge>
-					</a>
-					<h1 className="text-5xl md:text-6xl font-bold font-sans dark:text-white text-gray-900 mb-6 leading-tight">
-						Open Source
-						<span className="dark:bg-linear-to-r dark:from-blue-400 dark:to-blue-500 bg-linear-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">
-							{" @ TUM"}
-						</span>
-					</h1>
-					<p className="text-xl dark:text-gray-300 text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-						Wir arbeiten an verschiedenen Open Source Projekten, organisieren
-						Veranstaltungen und bieten Workshops an.
-					</p>
-					<div className="flex flex-col sm:flex-row gap-4 justify-center">
-						<Button
-							asChild
-							className="dark:bg-blue-600 dark:hover:bg-blue-700 text-white bg-blue-600 hover:bg-blue-700"
-							size="lg"
-						>
-							<a href="https://groups.google.com/u/0/a/tum.dev/g/announce/about" target="_blank" rel="noopener noreferrer">
-								<Users className="w-5 h-5 mr-2" />
-								Für Newsletter Anmelden
-							</a>
-						</Button>
-						<Button
-							asChild
-							className="dark:hover:bg-slate-600 dark:hover:text-gray-50 dark:text-gray-100 dark:bg-slate-700"
-							size="lg"
-							variant="outline"
-						>
-							<Link to="/mitmachen">
-								<GithubIcon className="w-5 h-5 mr-2" />
-								Unsere Projekte
-							</Link>
-						</Button>
-					</div>
-				</div>
-			</section>
+		<>
+			<Hero
+				actions={
+					<>
+						<Btn to="/#einstieg">
+							Mitmachen <ArrowRight />
+						</Btn>
+						<Btn to="/mitmachen" variant="white">
+							Projekte ansehen
+						</Btn>
+					</>
+				}
+				aside={<HeroPhotos />}
+				figures={[
+					{ label: "aktive Nutzer:innen", value: "20k+" },
+					{ label: "Projektstart der App", value: "2011" },
+					{ label: "aktive Repositories", value: repoList.length || pending },
+					{ label: "offene Issues", value: openIssues || pending },
+				]}
+				label="Hochschulgruppe an der TUM"
+				lead={
+					<>
+						Wir sind Studierende, die NavigaTUM, TUM.live und die Campus App
+						entwickeln – Open Source, in unserer Freizeit. Du willst mitbauen? Dann
+						bist du hier richtig.
+					</>
+				}
+				title={
+					<>
+						Bau mit uns an Software für die ganze&nbsp;TUM.
+					</>
+				}
+			/>
 
-			{/* Features Section */}
-			<section
-				className="py-16 px-4 dark:bg-slate-800 bg-gray-50"
-				id="wir-machen"
+			<Section
+				action={
+					<Btn to="/mitmachen" variant="secondary">
+						Alle Projekte <ArrowRight />
+					</Btn>
+				}
+				caption="Echte Produkte mit echten Nutzer:innen – und alle Open Source."
+				eyebrow="Projekte"
+				id="projekte"
+				title="Woran wir bauen"
 			>
-				<div className="container mx-auto max-w-6xl">
-					<div className="text-center mb-12">
-						<h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-4">
-							Was wir machen
-						</h2>
-						<p className="dark:text-gray-300 text-gray-600 max-w-2xl mx-auto">
-							Unsere Projekte sind für alle frei verfügbar und wir freuen uns
-							über jede Unterstützung.
-						</p>
-					</div>
-
-					<div className="grid md:grid-cols-3 gap-8">
-						<Card className="border-0 shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-700 dark:border-slate-600 bg-white">
-							<CardHeader>
-								<div className="w-12 h-12 bg-sky-600 rounded-lg flex items-center justify-center mb-4">
-									<Code className="w-6 h-6 text-white" />
-								</div>
-								<CardTitle className="dark:text-white text-gray-900">
-									Software Entwicklung
-								</CardTitle>
-								<CardDescription className="dark:text-gray-300 text-gray-600">
-									Wir entwickeln innovative Open Source Software und tragen zu
-									bestehenden Projekten bei.
-								</CardDescription>
-							</CardHeader>
-						</Card>
-
-						<Card className="border-0 shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-700 dark:border-slate-600 bg-white">
-							<CardHeader>
-								<div className="w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center mb-4">
-									<Calendar className="w-6 h-6 text-white" />
-								</div>
-								<CardTitle className="dark:text-white text-gray-900">
-									Veranstaltungen
-								</CardTitle>
-								<CardDescription className="dark:text-gray-300 text-gray-600">
-									Wir organisieren regelmäßige Events, Hackathons und Meetups
-									für die Open Source Community.
-								</CardDescription>
-							</CardHeader>
-						</Card>
-
-						<Card className="border-0 shadow-lg hover:shadow-xl transition-shadow dark:bg-slate-700 dark:border-slate-600 bg-white">
-							<CardHeader>
-								<div className="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-4">
-									<Lightbulb className="w-6 h-6 text-white" />
-								</div>
-								<CardTitle className="dark:text-white text-gray-900">
-									Workshops
-								</CardTitle>
-								<CardDescription className="dark:text-gray-300 text-gray-600">
-									Wir bieten Workshops zu verschiedenen Technologien und Open
-									Source Tools an.
-								</CardDescription>
-							</CardHeader>
-						</Card>
-					</div>
+				<div className="grid gap-4 md:grid-cols-2 lg:gap-5">
+					{PROJECTS.slice(0, 3).map((p, i) => (
+						<ProjectCard key={p.name} project={p} repo={byName.get(p.repo)} wide={i === 0} />
+					))}
+					<MoreRepos
+						repos={repoList.filter((r) => !PROJECTS.slice(0, 3).some((p) => p.repo === r.name))}
+					/>
 				</div>
-			</section>
+			</Section>
 
-			{/* Upcoming Events Section */}
-			<section
-				className="py-16 px-4 dark:bg-slate-800 bg-gray-50"
-				id="events"
+			<Section
+				caption="Du brauchst keine Erfahrung mit unseren Projekten – nur Lust, etwas zu bauen. Design, Hardware und Events zählen genauso wie Code."
+				className="bg-surface"
+				eyebrow="Mitmachen"
+				id="einstieg"
+				title="So steigst du ein"
 			>
-				<div className="container mx-auto max-w-6xl">
-					<div className="text-center mb-12">
-						<h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-4">
-							Termine
-						</h2>
-						<p className="dark:text-gray-300 text-gray-600">
-							Verpasse keine unserer Veranstaltungen und Treffen
-						</p>
-					</div>
-
-					<div className="grid lg:grid-cols-2 gap-8">
-						{ eventsSection(isLoading, error, events) }
-					</div>
+				<ol className="grid gap-4 md:grid-cols-3">
+					{STEPS.map((s, i) => (
+						<li className="rounded-card bg-tile p-6 sm:p-7" key={s.title}>
+							<span className="num inline-flex size-12 items-center justify-center rounded-full bg-accent-hi text-lg font-semibold text-accent-ink">
+								0{i + 1}
+							</span>
+							<h3 className="mt-6 text-xl font-bold">{s.title}</h3>
+							<p className="mt-2 leading-relaxed text-pretty text-ink-2">{s.body}</p>
+						</li>
+					))}
+				</ol>
+				<div className="mt-6 grid gap-3 sm:flex">
+					<Btn to="/#termine" variant="secondary">
+						So läuft eine Coding Night <ArrowRight />
+					</Btn>
 				</div>
-			</section>
+			</Section>
 
-			{/* Team Section */}
-			<section
-				className="py-16 px-4 dark:bg-slate-800 bg-gray-50"
+			<Section
+				caption="Coding Nights, Hacking Days und Team-Events – meistens in der Karlstraße 45 oder in Garching."
+				eyebrow="Termine"
+				id="termine"
+				title="Wann wir uns treffen"
+			>
+				<Events />
+			</Section>
+
+			<Section
+				caption="Jedes Projekt hat einen Lead – sprich uns bei der Coding Night einfach an."
+				className="bg-surface"
+				eyebrow="Team"
 				id="team"
+				title="Die Leute dahinter"
 			>
-				<div className="container mx-auto max-w-6xl">
-					<div className="text-center mb-12">
-						<h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-4">
-							Unser Team
-						</h2>
-						<p className="dark:text-gray-300 text-gray-600">
-							Lerne die Menschen kennen, die unsere Open Source Projekte
-							vorantreiben
-						</p>
-					</div>
-
-					{/* Core Team */}
-					<div className="mb-16">
-						<h3 className="text-2xl font-semibold dark:text-white text-gray-900 mb-8 text-center">
-							Core Team
-						</h3>
-						<div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-							{members
-								.filter((m) => m.leads_project)
-								.map((member) => (
-									<Member
-										avatar={member.avatar}
-										github={member.github}
-										key={member.name + member.avatar}
-										leads_project={member.leads_project}
-										linkedin={member.linkedin}
-										name={member.name}
-										role={member.role}
-									/>
-								))}
-						</div>
-					</div>
-
-					{/* Members */}
-					<div>
-						<h3 className="text-2xl font-semibold dark:text-white text-gray-900 mb-8 text-center">
-							Aktive Mitglieder
-						</h3>
-						<div
-							className={`grid sm:grid-cols-${Math.min(members.filter((m) => !m.leads_project).length, 2)} md:grid-cols-${Math.min(members.filter((m) => !m.leads_project).length, 3)} lg:grid-cols-${Math.min(members.filter((m) => !m.leads_project).length, 4)} xl:grid-cols-${Math.min(members.filter((m) => !m.leads_project).length, 6)} gap-6`}
-						>
-							{members
-								.filter((m) => !m.leads_project)
-								.map((member) => (
-									<Member
-										avatar={member.avatar}
-										key={member.name + member.avatar}
-										name={member.name}
-										role={member.role}
-									/>
-								))}
-						</div>
-					</div>
-					{/* Join Team CTA */}
-					<div className="mt-16 text-center" id="join">
-						<div className="dark:bg-blue-900 bg-blue-50 rounded-lg p-8">
-							<h3 className="text-2xl font-bold dark:text-white text-gray-900 mb-4">
-								Werde Teil unseres Teams!
-							</h3>
-							<p className="dark:text-gray-300 text-gray-600 mb-6 max-w-2xl mx-auto">
-								Wir suchen immer nach motivierten Entwicklern, Designern und
-								Open Source Enthusiasten. Egal ob Anfänger oder Experte - bei
-								uns findest du spannende Projekte und ein tolles Team.
-							</p>
-							<div className="flex flex-col sm:flex-row gap-4 justify-center">
-								<Button
-									asChild
-									className="dark:bg-blue-600 dark:hover:bg-blue-700 bg-blue-600 hover:bg-blue-700 text-white"
-								>
-									<a href="https://groups.google.com/u/0/a/tum.dev/g/announce/about" target="_blank" rel="noopener noreferrer">
-										<Users className="w-4 h-4 mr-2" />
-										Auf dem laufenden bleiben
-									</a>
-								</Button>
-
-								<Button
-									asChild
-									className="dark:border-slate-500 dark:text-gray-200 dark:hover:bg-slate-700 border-gray-300 text-gray-700 hover:bg-gray-100"
-									variant="outline"
-								>
-									<Link to="/mitmachen">
-										<HeartHandshake className="w-4 h-4 mr-2" />
-										Hilfe gesucht
-									</Link>
-								</Button>
-							</div>
-						</div>
-					</div>
-
-					{/* Team Activities Slideshow */}
-					<div className="mt-16">
-						<div className="text-center mb-8">
-							<h3 className="text-2xl font-bold dark:text-white text-gray-900 mb-4">
-								Einblicke in unser Team
-							</h3>
-							<p className="dark:text-gray-300 text-gray-600">
-								Von Hackathons bis Server-Aufbau - hier siehst du, was wir
-								gemeinsam erleben
-							</p>
-						</div>
-
-						<Slideshow images={slideshow} />
-					</div>
+				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{TEAM.map((p) => (
+						<PersonTile key={p.name} person={p} />
+					))}
 				</div>
-			</section>
+			</Section>
 
-			{/* CTA Section */}
-			<section
-				className="py-20 px-4 dark:bg-blue-900 bg-blue-600"
-				id="cta"
+			<Section
+				caption="Server aufbauen, Livestreams betreuen, auf Konferenzen gehen – und danach zusammen essen."
+				eyebrow="Einblicke"
+				title="Nicht nur Code"
 			>
-				<div className="container mx-auto text-center max-w-4xl">
-					<h2 className="text-4xl font-bold text-white mb-6">
-						Lust mitzumachen?
-					</h2>
-					<p className="text-xl dark:text-blue-100 text-blue-100 mb-8 leading-relaxed">
-						Wenn du Lust hast, bei uns mitzumachen, dann schau doch mal bei
-						einem unserer Treffen vorbei. <br />
-						Wende dich dafür einfach an uns - wir freuen uns auf dich!
-					</p>
-					<div className="flex flex-col sm:flex-row gap-4 justify-center">
-						<Button
-							asChild
-							className="bg-white dark:text-blue-800 text-blue-600 hover:bg-gray-100"
-							size="lg"
-							variant="secondary"
-						>
-							<a href="mailto:app@tum.de">
-								<Mail className="w-5 h-5 mr-2" />
-								Kontakt aufnehmen
-							</a>
-						</Button>
-						<Button
-							asChild
-							className="border-white text-slate-900 dark:text-slate-50 hover:bg-white/10"
-							size="lg"
-							variant="outline"
-						>
-							<Link to="/verein-beitreten">
-								<Users className="w-5 h-5 mr-2" />
-								Jetzt Mitglied werden
-							</Link>
-						</Button>
-					</div>
-				</div>
-			</section>
-		</div>
+				<Gallery />
+			</Section>
+
+			<CtaBand
+				actions={
+					<>
+						<Btn href={LINKS.mail}>
+							<Mail /> Schreib uns
+						</Btn>
+						<Btn to="/verein-beitreten" variant="white">
+							Mitglied werden
+						</Btn>
+					</>
+				}
+				body="Schreib uns kurz, wer du bist und worauf du Lust hast – wir melden uns und nehmen dich zur nächsten Coding Night mit."
+				eyebrow="lust bekommen?"
+				image={{ alt: "Campus-App-Sticker mit dem Spruch „Zumindest die ist exzellent“", position: "70% 85%", src: "/events/sticker.webp" }}
+				title="Komm einfach vorbei."
+			/>
+		</>
 	);
 }
+
