@@ -1,143 +1,123 @@
-import { Apple, Bus, Newspaper, PlayCircle, Smartphone } from "lucide-react";
-import { GithubIcon } from "@/components/ui/github-icon";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
-	Card,
-	CardContent,
-} from "@/components/ui/card";
+	BusFront,
+	CreditCard,
+	GraduationCap,
+	Newspaper,
+	School,
+	UtensilsCrossed,
+} from "lucide-react";
+import { PhoneShot } from "@/components/blocks";
+import { Btn, Card, CtaBand, Hero, LINKS, Pill, Section } from "@/components/site";
+import { GithubIcon } from "@/components/ui/github-icon";
 
-const APP_STORE_URL =
-	"https://apps.apple.com/de/app/tum-campus-app/id1557123392";
+const APP_STORE_URL = "https://apps.apple.com/de/app/tum-campus-app/id1557123392";
 const PLAY_STORE_URL =
 	"https://play.google.com/store/apps/details?id=de.tum.in.tumcampus&hl=de";
+const REPO_URL = "https://github.com/TUM-Dev/campus_flutter";
+
+const FEATURES = [
+	{ body: "Zugang zu Bibliothek, Mensa oder StudiTUM.", icon: CreditCard, title: "Digitaler Studentenausweis" },
+	{ body: "Wissen, was es gibt – ohne hinzugehen.", icon: UtensilsCrossed, title: "Mensa" },
+	{ body: "Abfahrtszeiten des Nahverkehrs in Echtzeit.", icon: BusFront, title: "Abfahrten" },
+	{ body: "Neues von Student Clubs, Fachschaften und der Uni.", icon: Newspaper, title: "News & Campus" },
+	{ body: "Freie Lernräume finden.", icon: School, title: "Lernräume" },
+	{ body: "Noten und Vorlesungen im Blick, ab dem ersten Semester.", icon: GraduationCap, title: "Noten & Vorlesungen" },
+];
 
 export default function AppsPage() {
+
 	return (
-		<div>
-			<section className="py-20 px-4">
-				<div className="container mx-auto text-center max-w-4xl">
-					<Badge
-						className="mb-6 px-4 py-2 dark:bg-slate-700 dark:text-gray-300"
-						variant="secondary"
+		<>
+			<Hero
+				actions={
+					<>
+						<Btn href={APP_STORE_URL}>
+							App Store
+						</Btn>
+						<Btn href={PLAY_STORE_URL}>
+							Google Play
+						</Btn>
+						<Btn href={REPO_URL} variant="white">
+							<GithubIcon /> Mitentwickeln
+						</Btn>
+					</>
+				}
+				aside={<PhoneShot className="mx-auto w-full max-w-[260px] bg-band-2 lg:mr-8" />}
+				label="TUM Campus App"
+				lead="Studentenausweis, Mensa, Abfahrtszeiten und News – die Campus App begleitet über 20.000 aktive Nutzer:innen durchs Studium. Gebaut von Studierenden, Open Source."
+				title="Dein Studium in einer App."
+			/>
+
+			<Section eyebrow="funktionen" title="Was die App kann">
+				<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+					{FEATURES.map((f) => (
+						<Card className="p-6" key={f.title}>
+							<f.icon className="size-6 text-ink" strokeWidth={1.75} />
+							<h3 className="mt-5 text-lg font-bold">{f.title}</h3>
+							<p className="mt-1.5 leading-relaxed text-ink-2">{f.body}</p>
+						</Card>
+					))}
+				</div>
+			</Section>
+
+			<Section
+				caption="Die App ist komplett Open Source. Wenn dir etwas fehlt, kannst du es selbst einbauen – wir helfen beim Einstieg."
+				className="bg-surface"
+				eyebrow="mitentwickeln"
+				title="Bau die App mit"
+			>
+				<div className="grid gap-3 md:grid-cols-2">
+					<a
+						className="group rounded-card bg-tile p-6 transition-colors hover:bg-brand-soft sm:p-8"
+						href={REPO_URL}
+						rel="noopener noreferrer"
+						target="_blank"
 					>
-						<Smartphone className="w-4 h-4 mr-2" />
-						Für unterwegs
-					</Badge>
-					<h1 className="text-5xl md:text-6xl font-bold dark:text-white text-gray-900 mb-6 leading-tight">
-						Unsere
-						<span className="dark:bg-linear-to-r dark:from-blue-400 dark:to-blue-500 bg-linear-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">
-							{" "}
-							Apps
-						</span>
-					</h1>
-					<p className="text-xl dark:text-gray-300 text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-						Neben unseren Web-Projekten entwickeln wir auch mobile Apps für
-						den Alltag an der TUM.
-					</p>
+						<p className="num text-sm text-ink-3">TUM-Dev/campus_flutter</p>
+						<h3 className="mt-2 text-2xl font-extrabold">App (Flutter)</h3>
+						<p className="mt-2 leading-relaxed text-ink-2">
+							Die plattformübergreifende App für iOS und Android.
+						</p>
+						<div className="mt-5 flex flex-wrap gap-2">
+							<Pill className="bg-surface">Flutter</Pill>
+							<Pill className="bg-surface">Dart</Pill>
+						</div>
+					</a>
+					<a
+						className="group rounded-card bg-tile p-6 transition-colors hover:bg-brand-soft sm:p-8"
+						href="https://github.com/TUM-Dev/Campus-Backend"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						<p className="num text-sm text-ink-3">TUM-Dev/Campus-Backend</p>
+						<h3 className="mt-2 text-2xl font-extrabold">Backend (Go)</h3>
+						<p className="mt-2 leading-relaxed text-ink-2">
+							Das Backend hinter der App – in Go, mit gRPC als API.
+						</p>
+						<div className="mt-5 flex flex-wrap gap-2">
+							<Pill className="bg-surface">Go</Pill>
+							<Pill className="bg-surface">gRPC</Pill>
+						</div>
+					</a>
 				</div>
-			</section>
+			</Section>
 
-			<section className="py-16 px-4 dark:bg-slate-800 bg-white">
-				<div className="container mx-auto max-w-6xl">
-					<Card className="border-0 shadow-lg dark:bg-slate-700 dark:border-slate-600 bg-gray-50 overflow-hidden">
-						<CardContent className="p-0">
-							<div className="grid lg:grid-cols-2 items-center">
-								<img
-									alt="Screenshot der TUM Campus App"
-									className="w-full h-full object-cover max-h-[560px]"
-									src="/screenshots/android_1.webp"
-								/>
-								<div className="p-8 lg:p-12">
-									<h2 className="text-3xl font-bold dark:text-white text-gray-900 mb-4">
-										TUM Campus App
-									</h2>
-									<p className="dark:text-gray-300 text-gray-600 mb-6 leading-relaxed">
-										Die Campus App begleitet dich durch dein Studium an der
-										TUM - von Abfahrtszeiten des öffentlichen Nahverkehrs bis
-										zu aktuellen TUM News, gebündelt in einer App.
-									</p>
-
-									<div className="flex flex-wrap gap-2 mb-6">
-										<Badge
-											className="dark:bg-slate-600 dark:text-gray-300"
-											variant="secondary"
-										>
-											Flutter
-										</Badge>
-										<Badge
-											className="dark:bg-slate-600 dark:text-gray-300"
-											variant="secondary"
-										>
-											Go
-										</Badge>
-										<Badge
-											className="dark:bg-slate-600 dark:text-gray-300"
-											variant="secondary"
-										>
-											iOS
-										</Badge>
-										<Badge
-											className="dark:bg-slate-600 dark:text-gray-300"
-											variant="secondary"
-										>
-											Android
-										</Badge>
-									</div>
-
-									<div className="space-y-3 mb-8">
-										<div className="flex items-center dark:text-gray-300 text-gray-600">
-											<Bus className="w-5 h-5 mr-3 shrink-0 dark:text-blue-400 text-blue-500" />
-											Abfahrtszeiten des öffentlichen Nahverkehrs in Echtzeit
-										</div>
-										<div className="flex items-center dark:text-gray-300 text-gray-600">
-											<Newspaper className="w-5 h-5 mr-3 shrink-0 dark:text-blue-400 text-blue-500" />
-											Aktuelle TUM News auf einen Blick
-										</div>
-									</div>
-
-									<div className="flex flex-wrap gap-4">
-										<Button asChild className="dark:bg-blue-600 dark:hover:bg-blue-700 bg-blue-600 hover:bg-blue-700 text-white">
-											<a
-												href={PLAY_STORE_URL}
-												rel="noopener noreferrer"
-												target="_blank"
-											>
-												<PlayCircle className="w-4 h-4 mr-2" />
-												Google Play
-											</a>
-										</Button>
-										<Button asChild className="dark:bg-blue-600 dark:hover:bg-blue-700 bg-blue-600 hover:bg-blue-700 text-white">
-											<a
-												href={APP_STORE_URL}
-												rel="noopener noreferrer"
-												target="_blank"
-											>
-												<Apple className="w-4 h-4 mr-2" />
-												App Store
-											</a>
-										</Button>
-										<Button
-											asChild
-											className="dark:border-slate-500 dark:text-gray-200 dark:hover:bg-slate-600 border-gray-300 text-gray-700 hover:bg-gray-100"
-											variant="outline"
-										>
-											<a
-												href="https://github.com/tum-dev/campus_flutter"
-												rel="noopener noreferrer"
-												target="_blank"
-											>
-												<GithubIcon className="w-4 h-4 mr-2" />
-												Quellcode
-											</a>
-										</Button>
-									</div>
-								</div>
-							</div>
-						</CardContent>
-					</Card>
-				</div>
-			</section>
-		</div>
+			<CtaBand
+				actions={
+					<>
+						<Btn href={LINKS.mail}>
+							Feedback senden
+						</Btn>
+						<Btn to="/mitmachen" variant="white">
+							Offene Issues
+						</Btn>
+					</>
+				}
+				body="Fehler gefunden oder eine Idee für ein Feature? Schreib uns – oder bau es gleich selbst."
+				eyebrow="feedback"
+				image={{ alt: "Team beim gemeinsamen Server-Aufbau", src: "/events/server-bau24.webp" }}
+				title="Was fehlt dir in der App?"
+			/>
+		</>
 	);
 }

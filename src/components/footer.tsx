@@ -1,80 +1,79 @@
-import { Code, FileText, Mail, ShieldCheck } from "lucide-react";
-import { GithubIcon } from "./ui/github-icon";
 import { Link } from "react-router-dom";
+import { Logo } from "./logos/logo";
+import { Container, Eyebrow, LINKS } from "./site";
 
-export const Footer = () => {
-	return (
-		<footer className="dark:bg-slate-900 bg-gray-900 py-12 px-4">
-			<div className="container mx-auto max-w-6xl">
-				<div className="grid md:grid-cols-3 gap-8">
-					<div>
-						<div className="flex items-center space-x-3 mb-4">
-							<div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
-								<Code className="w-5 h-5 text-white" />
-							</div>
-							<span
-								className="text-lg font-bold dark:text-gray-300 text-white"
-							>
-								Open Source @ TUM e.V.
-							</span>
-						</div>
-						<a
-							className="dark:text-gray-500 text-gray-400"
-							href="https://www.sv.tum.de/sv/hochschulgruppen/"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							Hochschulgruppe an der Technischen Universität München
-						</a>
-					</div>
+const COLUMNS = [
+	{
+		links: [
+			{ label: "Projekte", to: "/mitmachen" },
+			{ label: "Campus App", to: "/apps" },
+			{ label: "Über uns", to: "/about" },
+			{ label: "Verein beitreten", to: "/verein-beitreten" },
+		],
+		title: "Seiten",
+	},
+	{
+		links: [
+			{ href: LINKS.mail, label: "app@tum.de" },
+			{ href: LINKS.github, label: "GitHub" },
+			{ href: LINKS.newsletter, label: "Newsletter" },
+			{ label: "Kontakt", to: "/contact" },
+		],
+		title: "Kontakt",
+	},
+	{
+		links: [
+			{ label: "Impressum", to: "/imprint" },
+			{ label: "Datenschutz", to: "/privacy" },
+		],
+		title: "Rechtliches",
+	},
+];
 
-					<div>
-						<h3 className="font-semibold mb-4 dark:text-gray-300 text-white">
-							Kontakt
-						</h3>
-						<div className="space-y-2 dark:text-gray-500 text-gray-400">
-							<a
-								className="dark:text-gray-500 text-gray-400 dark:hover:text-gray-300 hover:underline underline-offset-2 flex items-center transition-colors"
-								href="mailto:app (at) tum.de"
-							>
-								<Mail className="w-4 h-4 mr-2" />
-								app (at) tum.de
-							</a>
-							<Link
-								className="dark:text-gray-500 text-gray-400 dark:hover:text-gray-300 hover:underline underline-offset-2 flex items-center transition-colors"
-								to="/imprint"
-							>
-								<FileText className="w-4 h-4 mr-2" />
-								Impressum
-							</Link>
-						</div>
-					</div>
-
-					<div>
-						<h3 className="font-semibold mb-4 dark:text-gray-300 text-white">
-							Links
-						</h3>
-						<div className="space-y-2">
-							<a
-								className="dark:text-gray-500 text-gray-400 dark:hover:text-gray-300 hover:underline underline-offset-2 flex items-center transition-colors"
-								href="https://github.com/tum-dev"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<GithubIcon className="w-4 h-4 mr-2" />
-								GitHub
-							</a>
-							<Link
-								className="dark:text-gray-500 text-gray-400 dark:hover:text-gray-300 hover:underline underline-offset-2 flex items-center transition-colors"
-								to="/privacy"
-							>
-								<ShieldCheck className="w-4 h-4 mr-2" />
-								Datenschutz
-							</Link>
-						</div>
-					</div>
-				</div>
+export const Footer = () => (
+	<footer className="bg-surface">
+		<Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+			<div>
+				<Logo height={44} />
+				<p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-3">
+					Open Source @ TUM e.V. – studentische{" "}
+					<a
+						className="underline decoration-ink-3/40 underline-offset-2 hover:text-ink"
+						href="https://www.sv.tum.de/sv/hochschulgruppen/"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						Hochschulgruppe
+					</a>{" "}
+					an der Technischen Universität München.
+				</p>
 			</div>
-		</footer>
-	);
-};
+			{COLUMNS.map((col) => (
+				<div key={col.title}>
+					<Eyebrow className="text-ink-3">{col.title}</Eyebrow>
+					<ul className="mt-4 space-y-2.5 text-[15px]">
+						{col.links.map((l) => (
+							<li key={l.label}>
+								{"to" in l && l.to ? (
+									<Link className="text-ink-2 hover:text-brand-ink" to={l.to}>
+										{l.label}
+									</Link>
+								) : (
+									<a
+										className="text-ink-2 hover:text-brand-ink"
+										href={"href" in l ? l.href : undefined}
+										{...("href" in l && l.href?.startsWith("http")
+											? { rel: "noopener noreferrer", target: "_blank" }
+											: {})}
+									>
+										{l.label}
+									</a>
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
+		</Container>
+	</footer>
+);

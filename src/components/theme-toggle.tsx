@@ -1,36 +1,19 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
-	const { theme, setTheme } = useTheme();
-
-	const toggleTheme = () => {
-		if (theme === "dark") {
-			setTheme("light");
-		} else {
-			setTheme("dark");
-		}
-	};
-
+	const { resolvedTheme, setTheme } = useTheme();
+	const dark = resolvedTheme === "dark";
 	return (
-		<Button
-			className="text-gray-600 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-300 dark:hover:text-white dark:hover:bg-slate-700"
-			onClick={toggleTheme}
-			size="sm"
+		<button
+			aria-label={dark ? "Helles Design aktivieren" : "Dunkles Design aktivieren"}
+			className="inline-flex size-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-tile hover:text-ink"
+			onClick={() => setTheme(dark ? "light" : "dark")}
 			suppressHydrationWarning
-			title={
-				theme === "dark"
-					? "Dunkel - Klicken für Hell"
-					: "Hell - Klicken für Dunkel"
-			}
-			variant="ghost"
+			title={dark ? "Hell" : "Dunkel"}
+			type="button"
 		>
-			{theme === "dark" ? (
-				<Moon className="w-4 h-4" suppressHydrationWarning />
-			) : (
-				<Sun className="w-4 h-4" suppressHydrationWarning />
-			)}
-		</Button>
+			{dark ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
+		</button>
 	);
 }

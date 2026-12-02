@@ -1,256 +1,84 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Heart, Mail, MessageSquare, Send, User } from "lucide-react";
+import { ArrowUpRight, Mail, Users } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { toast } from "sonner";
-import * as z from "zod";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
+import { Card, Hero, LINKS, Section } from "@/components/site";
+import { GithubIcon } from "@/components/ui/github-icon";
 
-const contactSchema = z.object({
-	attachment: z.any().optional(),
-	fromEmail: z.string().email("Bitte gib eine gültige E-Mail-Adresse ein"),
-	fromName: z.string().min(1, "Name ist erforderlich"),
-	message: z
-		.string()
-		.min(10, "Die Nachricht muss mindestens 10 Zeichen lang sein"),
-});
+const ADDRESSES = [
+	{ for: "Allgemein, Mitmachen & Campus App", mail: "app@tum.de" },
+	{ for: "NavigaTUM – Räume, Karten, Datenfehler", mail: "navigatum@tum.de" },
+	{ for: "TUM.live – Streams & Aufzeichnungen", mail: "live@rbg.tum.de" },
+];
 
-type ContactFormData = z.infer<typeof contactSchema>;
-
-export default function Contact() {
-	const [isSubmitting, setIsSubmitting] = useState(false);
-	const [selectedFile, setSelectedFile] = useState<File | null>(null);
-
-	const {
-		register,
-		handleSubmit,
-		reset,
-		formState: { errors },
-	} = useForm<ContactFormData>({
-		resolver: zodResolver(contactSchema),
-	});
-
-	const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-		const file = e.target.files?.[0];
-		if (file) {
-			// Check file size (4MB limit)
-			if (file.size > 4 * 1024 * 1024) {
-				toast.error("Datei ist zu groß. Maximale Größe: 4MB");
-				e.target.value = ""; // Clear the input
-				return;
-			}
-
-			// Check file type
-			const allowedTypes = [
-				"image/jpeg",
-				"image/jpg",
-				"image/png",
-				"image/webp",
-				"text/markdown",
-				"text/plain",
-				"application/pdf",
-			];
-			if (!allowedTypes.includes(file.type)) {
-				toast.error(
-					"Dateityp nicht unterstützt. Erlaubt: JPEG, PNG, WebP, MD, TXT, PDF",
-				);
-				e.target.value = ""; // Clear the input
-				return;
-			}
-
-			setSelectedFile(file);
-			toast.success(`Datei "${file.name}" wurde ausgewählt.`);
-		} else {
-			setSelectedFile(null);
-		}
-	};
-
-	const fileToBase64 = (file: File): Promise<string> => {
-		return new Promise((resolve, reject) => {
-			const reader = new FileReader();
-			reader.readAsDataURL(file);
-			reader.onload = () => {
-				const result = reader.result as string;
-				// Remove the data:mime/type;base64, prefix
-				const base64 = result.split(",")[1];
-				resolve(base64);
-			};
-			reader.onerror = (error) => reject(error);
-		});
-	};
-
-	const onSubmit = async (data: ContactFormData) => {
-		setIsSubmitting(true);
-
-		try {
-			let attachmentBase64 = "";
-			if (selectedFile) {
-				attachmentBase64 = await fileToBase64(selectedFile);
-			}
-
-			// Construct URL with query parameters
-			const url = new URL("https://api.tum.app/feedback");
-			url.searchParams.append("fromName", data.fromName);
-			url.searchParams.append("fromEmail", data.fromEmail);
-			url.searchParams.append("message", data.message);
-
-			const response = await fetch(url.toString(), {
-				body: attachmentBase64,
-				headers: {
-					"Content-Type": "application/octet-stream",
-				},
-				method: "POST",
-			});
-
-			if (response.ok) {
-				toast.success(
-					"Vielen Dank! Ihre Nachricht wurde erfolgreich gesendet. Wir melden uns in der Regel innerhalb von 2-3 Werktagen bei Ihnen zurück.",
-					{ duration: 6000 },
-				);
-				reset();
-				setSelectedFile(null);
-				// Reset file input
-				const fileInput = document.getElementById(
-					"attachment",
-				) as HTMLInputElement;
-				if (fileInput) {
-					fileInput.value = "";
-				}
-			} else {
-				const statusText =
-					response.status === 429
-						? "Zu viele Anfragen. Bitte warte einen Moment und versuche es erneut."
-						: response.status >= 500
-							? "Serverfehler. Bitte versuche es später erneut."
-							: response.status === 413
-								? "Die Datei ist zu groß. Bitte verwende eine kleinere Datei."
-								: "Fehler beim Senden der Nachricht. Bitte überprüfe deine Eingaben.";
-
-				throw new Error(`${response.status}: ${statusText}`);
-			}
-		} catch (error) {
-			console.error("Error submitting form:", error);
-
-			if (error instanceof TypeError && error.message.includes("fetch")) {
-				toast.error(
-					"Netzwerkfehler: Bitte überprüfe deine Internetverbindung und versuche es erneut.",
-				);
-			} else {
-				toast.error(
-					"Es ist ein Fehler aufgetreten. Bitte versuche es später erneut oder kontaktiere uns direkt per E-Mail.",
-				);
-			}
-		} finally {
-			setIsSubmitting(false);
-		}
-	};
-
+function Addresses() {
 	return (
-		<div>
-			<section className="py-20 px-4">
-				<div className="container mx-auto text-center max-w-4xl">
-					<Badge
-						className="mb-6 px-4 py-2 dark:bg-slate-700 dark:text-gray-300"
-						variant="secondary"
+		<ul className="grid gap-3">
+			{ADDRESSES.map((a, i) => (
+				<li key={a.mail}>
+					<a
+						className={
+							i === 0
+								? "flex items-center gap-4 rounded-tile bg-accent-hi p-5 text-accent-ink transition-[filter] hover:brightness-105"
+								: "flex items-center gap-4 rounded-tile bg-band-2 p-5 text-white transition-colors hover:bg-white/15"
+						}
+						href={`mailto:${a.mail}`}
 					>
-						<Heart className="w-4 h-4 mr-2" />
-						Wir freuen uns auf Ihr Feedback
-					</Badge>
-					<h1 className="text-5xl md:text-6xl font-bold dark:text-white text-gray-900 mb-6 leading-tight">
-						Kontakt
-						<span className="dark:bg-linear-to-r dark:from-blue-400 dark:to-blue-500 bg-linear-to-r from-blue-500 to-blue-600 bg-clip-text text-transparent">
-							ieren
+						<Mail className="size-5 shrink-0" />
+						<span className="min-w-0">
+							<span className={i === 0 ? "block text-sm" : "block text-sm text-band-ink"}>
+								{a.for}
+							</span>
+							<span className="num block text-lg font-semibold break-all">{a.mail}</span>
 						</span>
-					</h1>
-					<p className="text-xl dark:text-gray-300 text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-						Hast du Fragen, Anregungen oder Feedback zu unseren Projekten? Wir
-						freuen uns über jede Nachricht und helfen gerne weiter!
-					</p>
+					</a>
+				</li>
+			))}
+		</ul>
+	);
+}
+
+export default function ContactPage() {
+	return (
+		<>
+			<Hero
+				aside={<Addresses />}
+				label="Kontakt"
+				lead="Probleme mit der Campus App, Verbesserungsvorschläge, eine Projektidee oder einfach Hallo sagen – wir freuen uns über jede Nachricht und antworten in der Regel innerhalb weniger Werktage."
+				title="Schreib uns."
+			/>
+
+			<Section eyebrow="community" title="Lieber gleich mitmachen?">
+				<div className="grid gap-3 md:grid-cols-2">
+					<Card className="flex flex-col">
+						<GithubIcon className="size-6 text-ink" />
+						<h3 className="mt-6 text-xl font-bold">Code ansehen und beitragen</h3>
+						<p className="mt-2 leading-relaxed text-ink-2">
+							Alle Projekte sind öffentlich auf GitHub. Issues und Pull Requests sind
+							willkommen.
+						</p>
+						<a
+							className="mt-5 inline-flex items-center gap-1 font-semibold text-brand-ink hover:underline"
+							href={LINKS.github}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							github.com/TUM-Dev <ArrowUpRight className="size-4" />
+						</a>
+					</Card>
+					<Card className="flex flex-col">
+						<Users className="size-6 text-ink" />
+						<h3 className="mt-6 text-xl font-bold">Mitglied im Verein werden</h3>
+						<p className="mt-2 leading-relaxed text-ink-2">
+							Unterstütze uns dauerhaft und stimm bei der Mitgliederversammlung mit ab.
+						</p>
+						<Link
+							className="mt-5 inline-flex items-center gap-1 font-semibold text-brand-ink hover:underline"
+							to="/verein-beitreten"
+						>
+							Zur Mitgliedschaft <ArrowUpRight className="size-4" />
+						</Link>
+					</Card>
 				</div>
-			</section>
-
-			<div className="dark:bg-slate-800 bg-white py-16 px-4">
-				<div className="max-w-4xl mx-auto">
-					<div className="space-y-12">
-						{/* Welcome Section */}
-						<section className="bg-blue-50 p-6 rounded-lg">
-							<h2 className="text-2xl font-semibold text-blue-900 mb-4 flex items-center">
-								<span className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-									<MessageSquare className="w-4 h-4" />
-								</span>
-								Lassen uns sprechen
-							</h2>
-							<div className="ml-11 text-gray-700 space-y-3">
-								<p>
-									Ob du Probleme mit der Campus App hast,
-									Verbesserungsvorschläge einreichen möchtest oder einfach Hallo
-									sagen willst – wir sind für dich da!
-								</p>
-								<p>
-									Als studentisches Projekt leben wir von der Community und
-									freuen uns über jeden Beitrag, der uns dabei hilft, bessere
-									Tools für Studierende zu entwickeln.
-								</p>
-							</div>
-						</section>
-
-						{/* Alternative Contact Methods */}
-						<div className="grid md:grid-cols-2 gap-8">
-							<section className="bg-purple-50 p-6 rounded-lg">
-								<h2 className="text-2xl font-semibold text-purple-900 mb-4 flex items-center">
-									<span className="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-										<Mail className="w-4 h-4" />
-									</span>
-									Direkte E-Mail
-								</h2>
-								<div className="ml-11 text-gray-700 space-y-3">
-									<p>Du können uns auch direkt eine E-Mail schreiben:</p>
-									<a className="group" href="mailto:app@tum.de">
-										<div className="bg-white p-4 rounded-lg border-l-4 border-purple-600 group-hover:shadow-lg group-hover:bg-purple-50">
-											<p className="font-semibold text-purple-800">
-												app@tum.de
-											</p>
-										</div>
-									</a>
-								</div>
-							</section>
-
-							<section className="bg-orange-50 p-6 rounded-lg">
-								<h2 className="text-2xl font-semibold text-orange-900 mb-4 flex items-center">
-									<span className="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">
-										<User className="w-4 h-4" />
-									</span>
-									Werde Teil unserer Community
-								</h2>
-								<div className="ml-11 text-gray-700 space-y-2 grid gap-y-1">
-									<a className="group" href="https://github.com/TUM-Dev">
-										<div className="bg-white p-3 rounded-lg group-hover:shadow-lg group-hover:bg-gray-100">
-											<p className="font-medium">GitHub</p>
-											<p className="text-sm text-gray-600">
-												Schaue dir sich unseren Code an und hilf mit ihn zu
-												verbessern!
-											</p>
-										</div>
-									</a>
-									<Link className="group" to="/verein-beitreten">
-										<div className="bg-white p-3 rounded-lg group-hover:shadow-lg group-hover:bg-gray-100">
-											<p className="font-medium">Open Source @ TUM e.V.</p>
-											<p className="text-sm text-gray-600">
-												Jetzt Mitglied im Verein werden!
-											</p>
-										</div>
-									</Link>
-								</div>
-							</section>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
+			</Section>
+		</>
 	);
 }
