@@ -65,7 +65,7 @@
 	},
 	"homepage": "https://tum.dev/",
 	"name": "tum-dev-website",
-	"packageManager": "pnpm@11.29.0",
+	"packageManager": "pnpm@12.28.0",
 	"private": true,
 	"scripts": {
 		"build": "vite build && mkdir dist/about && cp dist/index.html dist/about && mkdir dist/contact && cp dist/index.html dist/contact && mkdir dist/privacy && cp dist/index.html dist/privacy && mkdir dist/imprint && cp dist/index.html dist/imprint && mkdir dist/mitmachen && cp dist/index.html dist/mitmachen && mkdir dist/apps && cp dist/index.html dist/apps && mkdir dist/verein-beitreten && cp dist/index.html dist/verein-beitreten && cp dist/index.html dist/404.html",
