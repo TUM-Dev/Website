@@ -1,5 +1,4 @@
-import { ArrowUpRight, Check } from "lucide-react";
-import { Btn, Card, CtaBand, Hero, LINKS, Pill, Section } from "@/components/site";
+import { Btn, LINKS, PageHeader, Section, SectionHead } from "@/components/site";
 
 const MEMBERSHIP_APPLICATION_URL =
 	"https://web.meinverein.de/profile/94918/member-request-application";
@@ -28,74 +27,54 @@ const BENEFITS = [
 export default function MembershipPage() {
 	return (
 		<>
-			<Hero
+			<PageHeader
 				actions={
 					<>
-						<Btn href={MEMBERSHIP_APPLICATION_URL}>
-							Mitgliedsantrag <ArrowUpRight />
-						</Btn>
-						<Btn to="/#einstieg" variant="white">
-							Erstmal reinschnuppern
+						<Btn href={MEMBERSHIP_APPLICATION_URL}>Mitgliedsantrag</Btn>
+						<Btn href={LINKS.newsletter} variant="secondary">
+							Newsletter
 						</Btn>
 					</>
 				}
 				aside={
 					<img
 						alt="Das Team beim gemeinsamen Abendessen"
-						className="aspect-[4/3] w-full rounded-card object-cover"
+						className="aspect-[3/2] w-full rounded-ui object-cover"
 						src="/events/mc-donalds24.webp"
 					/>
 				}
-				label="Open Source @ TUM e.V."
-				lead="Wir sind als eingetragener Verein organisiert. Treffen, Events und Projekte stehen allen offen – wer uns dauerhaft unterstützen möchte, kann zusätzlich Mitglied werden."
-				title="Werde Teil des Vereins."
+				lead="Wir sind als eingetragener Verein organisiert. Treffen, Events und Projekte stehen allen offen. Wer uns dauerhaft unterstützen möchte, kann zusätzlich Mitglied werden. Der Antrag dauert ein paar Minuten."
+				title="Verein"
 			/>
 
-			<Section eyebrow="gut zu wissen" title="Mitmachen geht auch ohne Mitgliedschaft">
-				<div className="grid items-start gap-4 lg:grid-cols-2">
-					<Card>
-						<Pill className="bg-tile">Ohne Mitgliedschaft</Pill>
-						<ul className="mt-6 space-y-3">
+			<Section
+				caption="Noch unsicher? Komm erstmal unverbindlich zu einem unserer Treffen."
+				title="Mitmachen geht auch ohne Mitgliedschaft"
+			>
+				<div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+					<div>
+						<SectionHead as="h3" title="Ohne Mitgliedschaft" />
+						<ul className="-mt-6">
 							{WITHOUT.map((w) => (
-								<li className="flex items-start gap-3 rounded-tile bg-tile p-4" key={w}>
-									<Check className="mt-0.5 size-5 shrink-0 text-ink" />
-									<span className="text-ink">{w}</span>
+								<li className="border-b border-line py-2.5 text-ink" key={w}>
+									{w}
 								</li>
 							))}
 						</ul>
-					</Card>
-					<Card className="flex flex-col">
-						<Pill className="self-start" tone="band">
-							Als Mitglied zusätzlich
-						</Pill>
-						<ul className="mt-6 space-y-3">
+					</div>
+					<div>
+						<SectionHead as="h3" title="Als Mitglied zusätzlich" />
+						<dl className="-mt-6">
 							{BENEFITS.map((b) => (
-								<li className="rounded-tile bg-tile p-4" key={b.title}>
-									<p className="font-display font-bold text-ink">{b.title}</p>
-									<p className="mt-1 text-[15px] leading-relaxed text-ink-2">{b.body}</p>
-								</li>
+								<div className="border-b border-line py-2.5" key={b.title}>
+									<dt className="font-semibold text-ink">{b.title}</dt>
+									<dd className="text-ink-2">{b.body}</dd>
+								</div>
 							))}
-						</ul>
-					</Card>
+						</dl>
+					</div>
 				</div>
 			</Section>
-
-			<CtaBand
-				actions={
-					<>
-						<Btn href={MEMBERSHIP_APPLICATION_URL}>
-							Jetzt Mitglied werden <ArrowUpRight />
-						</Btn>
-						<Btn href={LINKS.newsletter} variant="white">
-							Newsletter
-						</Btn>
-					</>
-				}
-				body="Der Antrag ist in wenigen Minuten ausgefüllt. Noch unsicher? Komm erstmal unverbindlich zu einem unserer Treffen."
-				eyebrow="bereit?"
-				image={{ alt: "Selbstgebaute Photobox mit Leuten davor", position: "50% 35%", src: "/events/photobox25.webp" }}
-				title="In ein paar Minuten dabei."
-			/>
 		</>
 	);
 }
