@@ -15,11 +15,11 @@ export default function ContactPage() {
 				title="Kontakt"
 			/>
 
-			<Section narrow title="E-Mail">
+			<Section title="E-Mail">
 				<dl className="-mt-3">
 					{ADDRESSES.map((a) => (
 						<div
-							className="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_14rem]"
+							className="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[22rem_minmax(0,1fr)]"
 							key={a.mail}
 						>
 							<dt className="text-ink-2">{a.for}</dt>

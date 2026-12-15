@@ -88,8 +88,8 @@ export default function Imprint() {
 							</h2>
 							<div className="text-ink-2 space-y-4">
 								<p>
-									Falls Sie mit uns in Verbindung treten möchten, können Sie das
-									Kontaktformular verwenden oder eine E-Mail an leads (at) tum.dev.
+									Falls Sie mit uns in Verbindung treten möchten, schreiben Sie
+									eine E-Mail an leads (at) tum.dev.
 								</p>
 
 								<div className="border-l-2 border-line pl-4">

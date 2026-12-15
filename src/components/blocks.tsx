@@ -39,13 +39,15 @@ export const EventRow = ({
 	event: TeamEvent;
 	upcoming?: boolean;
 }) => (
-	<article className="grid grid-cols-[6.75rem_minmax(0,1fr)] gap-4 border-b border-line py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+	<article className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
 		<p className="num text-sm text-ink-2">
 			<span className={cn("block font-semibold whitespace-nowrap", upcoming ? "text-brand-ink" : "text-ink")}>
 				{format(event.startTimestamp, "d. MMM yyyy", { locale: de })}
 			</span>
-			{format(event.startTimestamp, "EEEEEE", { locale: de })}, {time(event.startTimestamp)}-
-			{time(event.endTimestamp)}
+			<span className="whitespace-nowrap">
+				{format(event.startTimestamp, "EEEEEE", { locale: de })}, {time(event.startTimestamp)}-
+				{time(event.endTimestamp)}
+			</span>
 		</p>
 		<div className="min-w-0">
 			<h3 className="font-sans text-[15px] leading-snug font-semibold">{event.title}</h3>

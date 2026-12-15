@@ -94,10 +94,8 @@ export const Section = ({
 }) => (
 	<section className={cn("scroll-mt-20 pb-14 sm:pb-16", className)} id={id}>
 		<Container>
-			<div className={cn(narrow && "max-w-3xl")}>
-				{title && <SectionHead action={action} caption={caption} title={title} />}
-				{children}
-			</div>
+			{title && <SectionHead action={action} caption={caption} title={title} />}
+			<div className={cn(narrow && "max-w-3xl")}>{children}</div>
 		</Container>
 	</section>
 );

@@ -209,22 +209,23 @@ export default function HomePage() {
 				}
 				aside={
 					<figure>
-						<div className="relative">
-							<img
-								alt="Das Team abends auf Liegestühlen im Park"
-								className="aspect-[3/2] w-full rounded-ui object-cover"
-								src={HERO_PHOTO}
-							/>
-							<p className="absolute top-3 left-3 rounded-ui bg-brand px-2.5 py-1 text-sm font-semibold text-white">
-								Offen für alle Studiengänge
-							</p>
-						</div>
+						<img
+							alt="Das Team abends auf Liegestühlen im Park"
+							className="aspect-[3/2] w-full rounded-ui object-cover"
+							src={HERO_PHOTO}
+						/>
 						<figcaption className="mt-2 text-sm text-ink-3">
 							Einmal im Monat: Team-Meeting mit Ideen, Problemen und Fortschritt
 						</figcaption>
 					</figure>
 				}
-				lead="Wir sind Studierende und bauen NavigaTUM, TUM.live und die Campus App. Open Source, in unserer Freizeit."
+				lead={
+					<>
+						Wir sind Studierende und bauen NavigaTUM, TUM.live und die Campus App. Open Source, in
+						unserer Freizeit.{" "}
+						<strong className="font-semibold text-ink">Offen für alle Studiengänge.</strong>
+					</>
+				}
 				title="Bau mit uns an Software für die ganze TUM"
 			/>
 
