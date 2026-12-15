@@ -216,7 +216,7 @@ export default function HomePage() {
 								src={HERO_PHOTO}
 							/>
 							<p className="absolute top-3 left-3 rounded-ui bg-brand px-2.5 py-1 text-sm font-semibold text-white">
-								Einsteiger:innen willkommen
+								Keine Vorkenntnisse nötig
 							</p>
 						</div>
 						<figcaption className="mt-2 text-sm text-ink-3">
