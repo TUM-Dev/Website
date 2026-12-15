@@ -18,8 +18,8 @@ export default function NotFoundPage() {
 			</h1>
 			<p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink-2">
 				Unter <code className="font-mono text-ink break-all">{pathname}</code> liegt nichts.
-				Vielleicht ein alter Link, oder wir haben einen Fehler gemacht. Sag uns gern Bescheid
-				unter{" "}
+				Vielleicht ein alter Link. <code className="font-mono text-ink">git blame</code> sagt:
+				wir, vermutlich. Sag uns gern Bescheid unter{" "}
 				<a className="text-brand-ink underline" href={LINKS.mail}>
 					app@tum.de
 				</a>

@@ -30,7 +30,7 @@ export default function AppsPage() {
 						<Btn href={PLAY_STORE_URL}>Google Play</Btn>
 					</>
 				}
-				aside={<PhoneShot className="mx-auto w-full max-w-[240px] lg:mr-10" />}
+				aside={<PhoneShot className="mx-auto w-full max-w-[240px] lg:mx-0" />}
 				lead="Studentenausweis, Mensa, Abfahrtszeiten und News in einer App, für über 20.000 aktive Nutzer:innen. Gebaut von Studierenden, Open Source."
 				title="TUM Campus App"
 			/>
@@ -69,15 +69,8 @@ export default function AppsPage() {
 			</Section>
 
 			<Closing
-				actions={
-					<>
-						<Btn href={LINKS.mail}>Feedback senden</Btn>
-						<Btn to="/mitmachen" variant="secondary">
-							Offene Issues
-						</Btn>
-					</>
-				}
-				body="Fehler gefunden oder eine Idee für ein Feature? Schreib uns an app@tum.de, oder bau es gleich selbst."
+				actions={<Btn href={LINKS.mail}>Feedback an app@tum.de</Btn>}
+				body="Fehler gefunden oder eine Idee für ein Feature? Schreib uns, oder bau es gleich selbst."
 				title="Was fehlt dir in der App?"
 			/>
 		</>

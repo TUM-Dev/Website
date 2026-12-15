@@ -51,7 +51,7 @@ export default function DataProtection() {
 							</h2>
 
 							<div className="space-y-6">
-								<article className="border-l-2 border-line pl-4">
+								<article>
 									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										a) Technische Basisinformationen
 									</h3>
@@ -95,7 +95,7 @@ export default function DataProtection() {
 									</div>
 								</article>
 
-								<article className="border-l-2 border-line pl-4">
+								<article>
 									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										b) Anonyme Nutzungsdaten
 									</h3>
@@ -108,7 +108,7 @@ export default function DataProtection() {
 									</p>
 								</article>
 
-								<article className="border-l-2 border-line pl-4">
+								<article>
 									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										c) Fehler- und Absturzberichte (Firebase Crashlytics)
 									</h3>

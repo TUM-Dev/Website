@@ -39,14 +39,9 @@ export const EventRow = ({
 	event: TeamEvent;
 	upcoming?: boolean;
 }) => (
-	<article
-		className={cn(
-			"grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 border-b border-line py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]",
-			upcoming && "border-l-[3px] border-l-brand bg-brand-tint pr-3 pl-3",
-		)}
-	>
+	<article className="grid grid-cols-[6.75rem_minmax(0,1fr)] gap-4 border-b border-line py-3 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
 		<p className="num text-sm text-ink-2">
-			<span className="block font-semibold text-ink">
+			<span className={cn("block font-semibold whitespace-nowrap", upcoming ? "text-brand-ink" : "text-ink")}>
 				{format(event.startTimestamp, "d. MMM yyyy", { locale: de })}
 			</span>
 			{format(event.startTimestamp, "EEEEEE", { locale: de })}, {time(event.startTimestamp)}–
@@ -100,11 +95,11 @@ export const Avatar = ({ person, size = 40 }: { person: Person; size?: number })
 
 /** A person as a ruled row: photo, name, role and project, GitHub link. */
 export const PersonRow = ({ person }: { person: Person }) => (
-	<li className="flex items-center gap-3 border-b border-line py-2.5">
+	<li className="flex min-w-0 items-center gap-3 border-b border-line py-2.5">
 		<Avatar person={person} />
 		<div className="min-w-0 flex-1">
 			<p className="truncate font-semibold text-ink">{person.name}</p>
-			<p className="truncate text-sm text-ink-3">
+			<p className="text-sm text-ink-3">
 				{person.role}
 				{person.project && ` · ${person.project}`}
 			</p>

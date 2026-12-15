@@ -1,9 +1,8 @@
 import { useTheme } from "next-themes";
-import { EventRow, PersonRow, PhoneShot, Screenshot } from "@/components/blocks";
+import { EventRow, PersonRow, PhoneShot } from "@/components/blocks";
 import {
 	Btn,
 	Closing,
-	Facts,
 	LINKS,
 	PageHeader,
 	Section,
@@ -25,7 +24,7 @@ function ProjectEntry({ project, repo }: { project: Project; repo?: Repo }) {
 	return (
 		<article className="flex flex-col">
 			<a
-				className="block aspect-[16/10] overflow-hidden rounded-ui bg-surface"
+				className="block aspect-[16/10] overflow-hidden rounded-ui border border-line bg-surface"
 				href={url}
 				rel="noopener noreferrer"
 				tabIndex={-1}
@@ -34,11 +33,14 @@ function ProjectEntry({ project, repo }: { project: Project; repo?: Repo }) {
 				{phone ? (
 					<PhoneShot className="mx-auto mt-5 w-[38%]" />
 				) : (
-					<Screenshot
+					<img
 						alt={project.image.alt}
-						className="mx-4 mt-4 sm:mx-5 sm:mt-5"
+						className="shot block w-full"
+						loading="lazy"
 						src={src}
-						trimTop={project.image.trimTop}
+						style={{
+							marginTop: project.image.trimTop ? `-${project.image.trimTop}%` : undefined,
+						}}
 					/>
 				)}
 			</a>
@@ -97,14 +99,17 @@ function MoreRepos({ repos }: { repos: Repo[] }) {
 const STEPS = [
 	{
 		body: "Bei der Coding Night sitzen wir zusammen, bauen an unseren Projekten und helfen uns gegenseitig. Einsteiger:innen sind ausdrücklich willkommen.",
+		link: { label: "Nächste Termine", to: "/#termine" },
 		title: "Komm vorbei",
 	},
 	{
 		body: "Alles liegt offen auf GitHub. Wir suchen mit dir ein erstes Issue, das zu dir passt – egal ob Rust, Go, Flutter oder Web.",
+		link: { label: "Offene Issues", to: "/mitmachen" },
 		title: "Such dir ein Issue",
 	},
 	{
 		body: "Nach dem Review landet dein Code in Apps, die Studierende jeden Tag benutzen.",
+		link: { label: "Was wir betreiben", to: "/about" },
 		title: "Bring es live",
 	},
 ];
@@ -196,7 +201,6 @@ export default function HomePage() {
 	const repoList = repos.status === "ok" ? repos.data.repos : [];
 	const byName = new Map(repoList.map((r) => [r.name, r]));
 	const openIssues = repoList.reduce((n, r) => n + r.openIssues, 0);
-	const pending = repos.status === "loading" ? "…" : "–";
 	const featured = PROJECTS.slice(0, 3);
 
 	return (
@@ -211,32 +215,28 @@ export default function HomePage() {
 					</>
 				}
 				aside={
-					<img
-						alt="Das Team abends im Park"
-						className="aspect-[3/2] w-full rounded-ui object-cover"
-						src={HERO_PHOTO}
-					/>
+					<figure>
+						<img
+							alt="Das Team abends auf Liegestühlen im Park"
+							className="aspect-[3/2] w-full rounded-ui object-cover"
+							src={HERO_PHOTO}
+						/>
+						<figcaption className="mt-2 text-sm text-ink-3">
+							Einmal im Monat: Team-Meeting – Ideen, Probleme, Fortschritt
+						</figcaption>
+					</figure>
 				}
-				lead="Wir sind Studierende, die NavigaTUM, TUM.live und die Campus App entwickeln – Open Source, in unserer Freizeit. Einsteiger:innen sind willkommen."
-				title={
-					<>
-						Bau mit uns an Software für die ganze <span className="text-brand-ink">TUM</span>
-					</>
-				}
-			>
-				<Facts
-					items={[
-						{ label: "aktive Nutzer:innen der App", value: "20.000+" },
-						{ label: "seit", value: "2011" },
-						{ label: "aktive Repositories", value: repoList.length || pending },
-						{ label: "offene Issues", value: openIssues || pending },
-					]}
-				/>
-			</PageHeader>
+				lead="Wir sind Studierende und entwickeln NavigaTUM, TUM.live und die Campus App, die seit 2011 läuft und heute über 20.000 Leute aktiv nutzen. Alles Open Source, alles in unserer Freizeit. Einsteiger:innen sind willkommen."
+				title="Bau mit uns an Software für die ganze TUM"
+			/>
 
 			<Section
 				action={<TextLink to="/mitmachen">Alle Projekte</TextLink>}
-				caption="Echte Produkte mit echten Nutzer:innen, alle Open Source."
+				caption={
+					repos.status === "ok"
+						? `Echte Produkte mit echten Nutzer:innen. ${repoList.length} aktive Repositories, ${openIssues} offene Issues.`
+						: "Echte Produkte mit echten Nutzer:innen, alle Open Source."
+				}
 				id="projekte"
 				title="Woran wir bauen"
 			>
@@ -260,6 +260,9 @@ export default function HomePage() {
 								<span className="num text-ink-3">{i + 1}.</span> {s.title}
 							</h3>
 							<p className="mt-1 text-ink-2">{s.body}</p>
+							<TextLink className="mt-2 inline-block" to={s.link.to}>
+								{s.link.label}
+							</TextLink>
 						</li>
 					))}
 				</ol>
@@ -278,7 +281,7 @@ export default function HomePage() {
 				id="team"
 				title="Die Leute dahinter"
 			>
-				<ul className="-mt-3 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+				<ul className="-mt-3 grid grid-cols-[minmax(0,1fr)] gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
 					{TEAM.map((p) => (
 						<PersonRow key={p.name} person={p} />
 					))}

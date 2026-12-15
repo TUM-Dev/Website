@@ -1,7 +1,8 @@
 import { useTheme } from "next-themes";
 import type { ReactNode } from "react";
 import { PhoneShot, Screenshot } from "@/components/blocks";
-import { Btn, Closing, LINKS, PageHeader, Section, SectionHead } from "@/components/site";
+import { Link } from "react-router-dom";
+import { Closing, PageHeader, Section, SectionHead } from "@/components/site";
 
 const TIMELINE = [
 	{
@@ -174,16 +175,21 @@ export default function AboutPage() {
 			</Section>
 
 			<Closing
-				actions={
+				body={
 					<>
-						<Btn to="/#einstieg">Mitmachen</Btn>
-						<Btn href={LINKS.newsletter} variant="secondary">
-							Newsletter
-						</Btn>
+						Alle drei Projekte suchen Leute, die mitbauen: an der App, an den Karten, an den
+						Streaming-Servern. Komm zur{" "}
+						<Link className="text-brand-ink underline" to="/#termine">
+							nächsten Coding Night
+						</Link>{" "}
+						oder such dir ein{" "}
+						<Link className="text-brand-ink underline" to="/mitmachen">
+							offenes Issue
+						</Link>
+						.
 					</>
 				}
-				body="Wir wollen die digitale Transformation der Universität weiter mitgestalten und suchen Leute, die mitbauen."
-				title="Gestalte die digitale TUM mit"
+				title="Mitbauen"
 			/>
 		</>
 	);

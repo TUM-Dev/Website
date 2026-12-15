@@ -15,8 +15,8 @@ export default function ContactPage() {
 				title="Kontakt"
 			/>
 
-			<Section title="E-Mail">
-				<dl className="-mt-3 max-w-3xl">
+			<Section narrow title="E-Mail">
+				<dl className="-mt-3">
 					{ADDRESSES.map((a) => (
 						<div
 							className="grid gap-x-6 border-b border-line py-2.5 sm:grid-cols-[minmax(0,1fr)_14rem]"
@@ -33,8 +33,8 @@ export default function ContactPage() {
 				</dl>
 			</Section>
 
-			<Section title="Lieber gleich mitmachen?">
-				<ul className="-mt-3 max-w-3xl">
+			<Section narrow title="Lieber gleich mitmachen?">
+				<ul className="-mt-3">
 					<li className="border-b border-line py-2.5 text-ink-2">
 						Alle Projekte sind öffentlich auf{" "}
 						<a className="text-brand-ink underline" href={LINKS.github} rel="noopener noreferrer" target="_blank">

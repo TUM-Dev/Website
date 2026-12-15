@@ -85,15 +85,16 @@ export default function HelpNeededPage() {
 			</Section>
 
 			<Closing
-				actions={
+				body={
 					<>
-						<Btn to="/contact">Idee einreichen</Btn>
-						<Btn href={LINKS.newsletter} variant="secondary">
-							Newsletter
-						</Btn>
+						Neue Ideen und Kooperationen sind genauso willkommen, egal ob fertiges Konzept oder
+						erster Gedanke. Schreib uns an{" "}
+						<a className="text-brand-ink underline" href={LINKS.mail}>
+							app@tum.de
+						</a>{" "}
+						oder stell sie bei der nächsten Coding Night vor.
 					</>
 				}
-				body="Die Liste zeigt unsere bestehenden Projekte. Neue Ideen und Kooperationen sind genauso willkommen, egal ob fertiges Konzept oder erster Gedanke."
 				title="Eigene Projektidee?"
 			/>
 		</>

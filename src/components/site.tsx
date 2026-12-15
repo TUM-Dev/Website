@@ -49,18 +49,6 @@ export const PageHeader = ({
 	</section>
 );
 
-/** Plain figures under a heading rule; no tiles, no accent colour. */
-export const Facts = ({ items }: { items: { value: ReactNode; label: string }[] }) => (
-	<dl className="mt-10 grid grid-cols-2 border-t border-line sm:grid-cols-4">
-		{items.map((f) => (
-			<div className="border-b border-line py-3 pr-4 sm:border-b-0" key={f.label}>
-				<dd className="num font-display text-[28px] font-extrabold text-brand-ink">{f.value}</dd>
-				<dt className="text-sm text-ink-3">{f.label}</dt>
-			</div>
-		))}
-	</dl>
-);
-
 /** A heading with a rule under it, as in a printed document. */
 export const SectionHead = ({
 	title,
@@ -93,6 +81,7 @@ export const Section = ({
 	action,
 	children,
 	className,
+	narrow,
 }: {
 	id?: string;
 	title?: ReactNode;
@@ -100,11 +89,15 @@ export const Section = ({
 	action?: ReactNode;
 	children: ReactNode;
 	className?: string;
+	/** keep the section to a reading measure, for short text-only content */
+	narrow?: boolean;
 }) => (
 	<section className={cn("scroll-mt-20 pb-14 sm:pb-16", className)} id={id}>
 		<Container>
-			{title && <SectionHead action={action} caption={caption} title={title} />}
-			{children}
+			<div className={cn(narrow && "max-w-3xl")}>
+				{title && <SectionHead action={action} caption={caption} title={title} />}
+				{children}
+			</div>
 		</Container>
 	</section>
 );
@@ -197,10 +190,10 @@ export const Closing = ({
 }: {
 	title: ReactNode;
 	body: ReactNode;
-	actions: ReactNode;
+	actions?: ReactNode;
 }) => (
-	<Section title={title}>
+	<Section narrow title={title}>
 		<p className="max-w-2xl text-ink-2">{body}</p>
-		<div className="mt-5 flex flex-wrap gap-2">{actions}</div>
+		{actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}
 	</Section>
 );
