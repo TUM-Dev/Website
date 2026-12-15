@@ -6,185 +6,139 @@ export const Container = ({
 	className,
 	...props
 }: ComponentProps<"div">) => (
-	<div className={cn("mx-auto w-full max-w-6xl px-5 sm:px-8", className)} {...props} />
+	<div className={cn("mx-auto w-full max-w-[1120px] px-4 sm:px-6", className)} {...props} />
 );
 
-/** Small mono label above titles, styled like a code comment. */
-export const Eyebrow = ({
-	children,
-	className,
-	onDark,
-}: {
-	children: ReactNode;
-	className?: string;
-	onDark?: boolean;
-}) => (
-	<p
-		className={cn(
-			"font-mono text-[13px] font-medium lowercase",
-			onDark ? "text-band-ink" : "text-ink-3",
-			className,
-		)}
-	>
-		<span aria-hidden className="text-accent-hi">
-			{"// "}
-		</span>
-		{children}
-	</p>
-);
-
-export interface Figure {
-	value: ReactNode;
-	label: string;
-}
-
-/** The dark band every page opens with: label, title, takeaway, figures. */
-export const Hero = ({
-	label,
+/** The top of every page: title, one paragraph, optional actions and picture. */
+export const PageHeader = ({
 	title,
 	lead,
-	figures,
 	actions,
 	aside,
-	compact,
+	children,
 }: {
-	label: string;
 	title: ReactNode;
-	lead: ReactNode;
-	figures?: Figure[];
+	lead?: ReactNode;
 	actions?: ReactNode;
 	aside?: ReactNode;
-	compact?: boolean;
+	children?: ReactNode;
 }) => (
-	<section className="bg-band text-band-ink">
-		<Container className={compact ? "pt-12 pb-10 sm:pt-14 sm:pb-12" : "pt-14 pb-12 sm:pt-20 sm:pb-16"}>
+	<section className="pt-10 pb-12 sm:pt-14 sm:pb-16">
+		<Container>
 			<div
 				className={cn(
-					"grid items-center gap-10",
-					aside && "lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14",
+					"grid gap-8",
+					aside && "lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-14",
 				)}
 			>
 				<div>
-					<Eyebrow onDark>{label}</Eyebrow>
-					<h1
-						className={cn(
-							"mt-4 font-extrabold text-white",
-							compact
-								? "text-4xl leading-[1.1] sm:text-5xl"
-								: "text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-[4.1rem]",
-						)}
-					>
+					<h1 className="max-w-3xl text-[30px] leading-[1.15] font-extrabold sm:text-[40px]">
 						{title}
 					</h1>
-					<p className="mt-5 max-w-xl text-lg leading-relaxed text-pretty text-band-ink">
-						{lead}
-					</p>
-					{actions && (
-						<div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">{actions}</div>
+					{lead && (
+						<p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-pretty text-ink-2">
+							{lead}
+						</p>
 					)}
+					{actions && <div className="mt-6 flex flex-wrap gap-2">{actions}</div>}
 				</div>
 				{aside}
 			</div>
-			{figures && figures.length > 0 && (
-				<dl className="mt-12 grid grid-cols-2 gap-3 sm:mt-14 md:grid-cols-4">
-					{figures.map((f) => (
-						<div className="rounded-tile bg-band-2 px-4 py-3 sm:px-5 sm:py-4" key={f.label}>
-							<dd className="num text-2xl font-semibold text-band-figure sm:text-4xl">
-								{f.value}
-							</dd>
-							<dt className="mt-1 text-sm text-band-ink">{f.label}</dt>
-						</div>
-					))}
-				</dl>
-			)}
-		</Container>
-	</section>
-);
-
-export const Section = ({
-	id,
-	eyebrow,
-	title,
-	caption,
-	action,
-	children,
-	className,
-}: {
-	id?: string;
-	eyebrow?: string;
-	title?: ReactNode;
-	caption?: ReactNode;
-	action?: ReactNode;
-	children: ReactNode;
-	className?: string;
-}) => (
-	<section className={cn("scroll-mt-24 py-14 sm:py-20", className)} id={id}>
-		<Container>
-			{(title || eyebrow) && (
-				<div className="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-10">
-					<div className="max-w-2xl">
-						{eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-						{title && (
-							<h2 className="mt-3 text-3xl leading-tight font-bold sm:text-[2.5rem]">
-								{title}
-							</h2>
-						)}
-						{caption && (
-							<p className="mt-3 text-[17px] leading-relaxed text-pretty text-ink-2">
-								{caption}
-							</p>
-						)}
-					</div>
-					{action}
-				</div>
-			)}
 			{children}
 		</Container>
 	</section>
 );
 
-export const Card = ({ className, ...props }: ComponentProps<"div">) => (
-	<div className={cn("rounded-card bg-surface p-6 sm:p-8", className)} {...props} />
-);
-
-export const Tile = ({ className, ...props }: ComponentProps<"div">) => (
-	<div className={cn("rounded-tile bg-tile p-4", className)} {...props} />
-);
-
-type PillTone = "neutral" | "brand" | "band";
-const pillTones: Record<PillTone, string> = {
-	band: "bg-band-2 text-band-ink",
-	brand: "bg-brand-soft text-brand-ink",
-	neutral: "bg-tile text-ink-2",
-};
-export const Pill = ({
-	children,
-	tone = "neutral",
+/** A heading with a rule under it, as in a printed document. */
+export const SectionHead = ({
+	title,
+	caption,
+	action,
+	as: H = "h2",
 	className,
 }: {
-	children: ReactNode;
-	tone?: PillTone;
+	title: ReactNode;
+	caption?: ReactNode;
+	action?: ReactNode;
+	as?: "h2" | "h3";
 	className?: string;
 }) => (
-	<span
-		className={cn(
-			"inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-medium whitespace-nowrap",
-			pillTones[tone],
-			className,
-		)}
-	>
-		{children}
-	</span>
+	<div className={cn("mb-6", className)}>
+		<div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b-[1.5px] border-rule pb-2">
+			<H className={H === "h2" ? "text-[22px] font-bold sm:text-2xl" : "text-[17px] font-bold"}>
+				{title}
+			</H>
+			{action}
+		</div>
+		{caption && <p className="mt-3 max-w-2xl text-ink-2">{caption}</p>}
+	</div>
 );
 
-type BtnVariant = "primary" | "secondary" | "white";
+export const Section = ({
+	id,
+	title,
+	caption,
+	action,
+	children,
+	className,
+	narrow,
+}: {
+	id?: string;
+	title?: ReactNode;
+	caption?: ReactNode;
+	action?: ReactNode;
+	children: ReactNode;
+	className?: string;
+	/** keep the section to a reading measure, for short text-only content */
+	narrow?: boolean;
+}) => (
+	<section className={cn("scroll-mt-20 pb-14 sm:pb-16", className)} id={id}>
+		<Container>
+			{title && <SectionHead action={action} caption={caption} title={title} />}
+			<div className={cn(narrow && "max-w-3xl")}>{children}</div>
+		</Container>
+	</section>
+);
+
+/** Small text link with an arrow, used as a section action. */
+export const TextLink = ({
+	to,
+	href,
+	children,
+	className,
+}: {
+	to?: string;
+	href?: string;
+	children: ReactNode;
+	className?: string;
+}) => {
+	const cls = cn("text-[14.5px] text-brand-ink hover:underline", className);
+	if (to) {
+		return (
+			<Link className={cls} to={to}>
+				{children}
+			</Link>
+		);
+	}
+	const external = href?.startsWith("http");
+	return (
+		<a
+			className={cls}
+			href={href}
+			{...(external ? { rel: "noopener noreferrer", target: "_blank" } : {})}
+		>
+			{children}
+		</a>
+	);
+};
+
+type BtnVariant = "primary" | "secondary";
 const btnVariants: Record<BtnVariant, string> = {
-	white: "bg-white text-accent-ink hover:bg-band-ink",
-	primary: "bg-accent-hi text-accent-ink hover:brightness-105",
-	secondary: "bg-tile text-ink hover:bg-brand-soft",
+	primary: "bg-brand text-white hover:bg-brand-hover",
+	secondary: "border border-line-strong text-ink hover:bg-surface",
 };
 const btnBase =
-	"inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-semibold transition-[background-color,filter,color] [&_svg]:size-[18px] [&_svg]:shrink-0";
+	"inline-flex h-10 items-center justify-center gap-2 rounded-ui px-4 text-[14.5px] font-semibold whitespace-nowrap no-underline [&_svg]:size-4 [&_svg]:shrink-0";
 
 export const Btn = ({
 	to,
@@ -226,50 +180,18 @@ export const LINKS = {
 	newsletter: "https://groups.google.com/u/0/a/tum.dev/g/announce/about",
 };
 
-/** Closing call to action, same shape on every page. */
-export const CtaBand = ({
-	eyebrow,
+/** Closing paragraph with the next step; a section like any other. */
+export const Closing = ({
 	title,
 	body,
 	actions,
-	image,
 }: {
-	eyebrow: string;
 	title: ReactNode;
 	body: ReactNode;
-	actions: ReactNode;
-	image?: { src: string; alt: string; position?: string };
+	actions?: ReactNode;
 }) => (
-	<section className="pb-16 sm:pb-24 [.bg-surface+&]:pt-16 sm:[.bg-surface+&]:pt-24">
-		<Container>
-			<div
-				className={cn(
-					"grid overflow-hidden rounded-card bg-band text-band-ink",
-					image && "lg:grid-cols-[1.25fr_1fr]",
-				)}
-			>
-				<div className="px-6 py-12 sm:px-12 sm:py-16">
-					<Eyebrow onDark>{eyebrow}</Eyebrow>
-					<h2 className="mt-3 text-4xl leading-tight font-extrabold text-white sm:text-5xl">
-						{title}
-					</h2>
-					<p className="mt-4 max-w-lg text-lg leading-relaxed text-pretty text-band-ink">
-						{body}
-					</p>
-					<div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">{actions}</div>
-				</div>
-				{image && (
-					<div className="relative h-64 lg:h-auto">
-						<img
-							alt={image.alt}
-							className="absolute inset-0 h-full w-full object-cover"
-							loading="lazy"
-							src={image.src}
-							style={{ objectPosition: image.position ?? "center" }}
-						/>
-					</div>
-				)}
-			</div>
-		</Container>
-	</section>
+	<Section narrow title={title}>
+		<p className="max-w-2xl text-ink-2">{body}</p>
+		{actions && <div className="mt-5 flex flex-wrap gap-2">{actions}</div>}
+	</Section>
 );

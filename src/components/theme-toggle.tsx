@@ -7,7 +7,7 @@ export function ThemeToggle() {
 	return (
 		<button
 			aria-label={dark ? "Helles Design aktivieren" : "Dunkles Design aktivieren"}
-			className="inline-flex size-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-tile hover:text-ink"
+			className="inline-flex size-9 items-center justify-center rounded-ui text-ink-2 hover:bg-surface hover:text-ink"
 			onClick={() => setTheme(dark ? "light" : "dark")}
 			suppressHydrationWarning
 			title={dark ? "Hell" : "Dunkel"}

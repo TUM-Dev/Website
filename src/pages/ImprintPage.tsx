@@ -1,22 +1,22 @@
 import { Mail } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Hero } from "@/components/site";
+import { PageHeader } from "@/components/site";
 
 export default function Imprint() {
 	return (
 		<>
-			<Hero compact label="Rechtliches" lead="Rechtliche Angaben gemäß §5 TMG sowie Informationen zu unserer Organisation und den verantwortlichen Personen." title="Impressum" />
+			<PageHeader lead="Rechtliche Angaben gemäß §5 TMG sowie Informationen zu unserer Organisation und den verantwortlichen Personen." title="Impressum" />
 
-			<div className="py-14 sm:py-20">
-				<div className="prose-links mx-auto max-w-6xl px-5 sm:px-8 [&>div]:max-w-4xl">
-					<div className="space-y-4">
+			<div className="pb-16">
+				<div className="prose-links mx-auto max-w-[1120px] px-4 sm:px-6 [&>div]:max-w-3xl">
+					<div className="space-y-10">
 						{/* Verein Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Verein
 							</h2>
 							<div className="">
-								<p className="mb-3 font-display text-xl font-bold text-ink">
+								<p className="mb-2 font-semibold text-ink">
 									Open Source @ TUM e.V.
 								</p>
 								<div className="text-ink-2">
@@ -30,8 +30,8 @@ export default function Imprint() {
 						</section>
 
 						{/* Campus App Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Campus App
 							</h2>
 							<div className="text-ink-2 space-y-3">
@@ -62,8 +62,8 @@ export default function Imprint() {
 						</section>
 
 						{/* Schirmherr Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Schirmherr
 							</h2>
 							<div className="text-ink-2">
@@ -82,17 +82,17 @@ export default function Imprint() {
 						</section>
 
 						{/* Contact Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Kontakt aufnehmen
 							</h2>
 							<div className="text-ink-2 space-y-4">
 								<p>
-									Falls Sie mit uns in Verbindung treten möchten, können Sie das
-									Kontaktformular verwenden oder eine E-Mail an leads (at) tum.dev.
+									Falls Sie mit uns in Verbindung treten möchten, schreiben Sie
+									eine E-Mail an leads (at) tum.dev.
 								</p>
 
-								<div className="rounded-tile bg-tile p-4 sm:p-5">
+								<div className="border-l-2 border-line pl-4">
 									<p className="mb-2 font-semibold text-ink">
 										Open Source @ TUM e.V.<br />
 										c/o Florian Schmidt<br />

@@ -1,21 +1,21 @@
 import { AlertCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Hero } from "@/components/site";
+import { PageHeader } from "@/components/site";
 
 export default function DataProtection() {
 	return (
 		<>
-			<Hero compact label="Rechtliches" lead="Wie wir mit deinen Daten umgehen: was wir erfassen, wofür wir es verwenden und wie wir es schützen." title="Datenschutzerklärung" />
+			<PageHeader lead="Wie wir mit deinen Daten umgehen: was wir erfassen, wofür wir es verwenden und wie wir es schützen." title="Datenschutzerklärung" />
 
-			<div className="py-14 sm:py-20">
-				<div className="prose-links mx-auto max-w-6xl px-5 sm:px-8 [&>div]:max-w-4xl">
-					<div className="space-y-4">
+			<div className="pb-16">
+				<div className="prose-links mx-auto max-w-[1120px] px-4 sm:px-6 [&>div]:max-w-3xl">
+					<div className="space-y-10">
 						{/* Verantwortlicher Section */}
 						<section
-							className="rounded-card bg-surface p-6 sm:p-8"
+							className="scroll-mt-20"
 							id="verantwortlicher"
 						>
-							<h2 className="mb-4 text-2xl font-bold">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Verantwortlicher
 							</h2>
 							<div className="space-y-3">
@@ -23,7 +23,7 @@ export default function DataProtection() {
 									Verantwortlich für die Datenverarbeitung im Sinne der
 									Datenschutz-Grundverordnung (DSGVO) ist:
 								</p>
-								<div className="rounded-tile bg-tile p-4 sm:p-5">
+								<div className="border-l-2 border-line pl-4">
 									<address className="text-ink-2 not-italic">
 										<div className="space-y-1">
 											<p className="font-semibold text-ink">
@@ -45,14 +45,14 @@ export default function DataProtection() {
 						</section>
 
 						{/* Erhobene Daten Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8" id="daten">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20" id="daten">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Erhobene Daten
 							</h2>
 
-							<div className="space-y-8">
-								<article className="rounded-tile bg-tile p-4 sm:p-5">
-									<h3 className="mb-4 font-display text-xl font-bold text-ink">
+							<div className="space-y-6">
+								<article>
+									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										a) Technische Basisinformationen
 									</h3>
 									<div className="space-y-4">
@@ -72,7 +72,7 @@ export default function DataProtection() {
 											technischen Betriebs, zur Fehleranalyse und zur
 											Verbesserung der App.
 										</p>
-										<div className="rounded-tile bg-brand-soft p-4">
+										<div className="border-l-2 border-brand pl-4">
 											<div className="flex">
 												<AlertCircle className="mt-0.5 mr-2 size-5 shrink-0 text-brand-ink" />
 												<div>
@@ -95,8 +95,8 @@ export default function DataProtection() {
 									</div>
 								</article>
 
-								<article className="rounded-tile bg-tile p-4 sm:p-5">
-									<h3 className="mb-4 font-display text-xl font-bold text-ink">
+								<article>
+									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										b) Anonyme Nutzungsdaten
 									</h3>
 									<p className="text-ink-2">
@@ -108,8 +108,8 @@ export default function DataProtection() {
 									</p>
 								</article>
 
-								<article className="rounded-tile bg-tile p-4 sm:p-5">
-									<h3 className="mb-4 font-display text-xl font-bold text-ink">
+								<article>
+									<h3 className="mb-2 text-[17px] font-bold text-ink">
 										c) Fehler- und Absturzberichte (Firebase Crashlytics)
 									</h3>
 									<div className="space-y-4">
@@ -117,7 +117,7 @@ export default function DataProtection() {
 											Zur Analyse von App-Abstürzen verwenden wir{" "}
 											<strong>Firebase Crashlytics</strong>, einen Dienst von:
 										</p>
-										<div className="rounded-tile bg-tile p-3">
+										<div className="border-l-2 border-line pl-4">
 											<address className="text-ink-2 not-italic text-sm">
 												<div className="space-y-1">
 													<p className="font-medium">Google Ireland Ltd.</p>
@@ -164,10 +164,10 @@ export default function DataProtection() {
 
 						{/* Personenbezogene Daten Section */}
 						<section
-							className="rounded-card bg-surface p-6 sm:p-8"
+							className="scroll-mt-20"
 							id="personenbezogene-daten"
 						>
-							<h2 className="mb-4 text-2xl font-bold">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Verarbeitung personenbezogener Daten (TUMonline-Login)
 							</h2>
 							<div className="space-y-4">
@@ -178,9 +178,9 @@ export default function DataProtection() {
 								</p>
 								<ul className="list-disc list-inside space-y-2 ml-4 text-ink-2">
 									<li>Ihr vollständiger Name</li>
-									<li>Ihre TUM-Kennung (z. B. „go42tum")</li>
+									<li>Ihre TUM-Kennung (z. B. "go42tum")</li>
 								</ul>
-								<div className="rounded-tile bg-tile p-4 sm:p-5">
+								<div className="border-l-2 border-line pl-4">
 									<p className="text-ink-2">
 										Es werden{" "}
 										<strong>keine weiteren personenbezogenen Daten</strong> (z.
@@ -196,8 +196,8 @@ export default function DataProtection() {
 						</section>
 
 						{/* Rechte Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8" id="rechte">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20" id="rechte">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Ihre Rechte
 							</h2>
 							<div className="space-y-4">
@@ -216,7 +216,7 @@ export default function DataProtection() {
 									<li>Widerspruch gegen die Verarbeitung</li>
 									<li>Datenübertragbarkeit</li>
 								</ul>
-								<div className="rounded-tile bg-tile p-4 sm:p-5">
+								<div className="border-l-2 border-line pl-4">
 									<p className="text-ink-2">
 										Zur Ausübung dieser Rechte wenden Sie sich bitte an uns über
 										die oben angegebene Kontaktadresse.
@@ -226,8 +226,8 @@ export default function DataProtection() {
 						</section>
 
 						{/* Änderungen Section */}
-						<section className="rounded-card bg-surface p-6 sm:p-8" id="aenderungen">
-							<h2 className="mb-4 text-2xl font-bold">
+						<section className="scroll-mt-20" id="aenderungen">
+							<h2 className="mb-3 border-b-[1.5px] border-rule pb-2 text-[22px] font-bold">
 								Änderungen der Datenschutzerklärung
 							</h2>
 							<div className="space-y-4">
