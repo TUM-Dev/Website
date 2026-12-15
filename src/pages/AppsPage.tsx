@@ -16,8 +16,8 @@ const FEATURES = [
 ];
 
 const REPOS = [
-	{ body: "Die plattformübergreifende App für iOS und Android.", name: "TUM-Dev/campus_flutter", stack: "Flutter · Dart", url: REPO_URL },
-	{ body: "Das Backend hinter der App, mit gRPC als API.", name: "TUM-Dev/Campus-Backend", stack: "Go · gRPC", url: "https://github.com/TUM-Dev/Campus-Backend" },
+	{ body: "Die plattformübergreifende App für iOS und Android.", name: "TUM-Dev/campus_flutter", stack: "Flutter, Dart", url: REPO_URL },
+	{ body: "Das Backend hinter der App, mit gRPC als API.", name: "TUM-Dev/Campus-Backend", stack: "Go, gRPC", url: "https://github.com/TUM-Dev/Campus-Backend" },
 ];
 
 export default function AppsPage() {
@@ -25,12 +25,19 @@ export default function AppsPage() {
 		<>
 			<PageHeader
 				actions={
-					<>
-						<Btn href={APP_STORE_URL}>App Store</Btn>
-						<Btn href={PLAY_STORE_URL}>Google Play</Btn>
-					</>
+					<p className="text-ink-2">
+						Kostenlos im{" "}
+						<a className="font-semibold text-brand-ink underline" href={APP_STORE_URL} rel="noopener noreferrer" target="_blank">
+							App Store
+						</a>{" "}
+						und bei{" "}
+						<a className="font-semibold text-brand-ink underline" href={PLAY_STORE_URL} rel="noopener noreferrer" target="_blank">
+							Google Play
+						</a>
+						.
+					</p>
 				}
-				aside={<PhoneShot className="mx-auto w-full max-w-[240px] lg:mx-0" />}
+				aside={<PhoneShot className="mx-auto w-full max-w-[300px]" />}
 				lead="Studentenausweis, Mensa, Abfahrtszeiten und News in einer App, für über 20.000 aktive Nutzer:innen. Gebaut von Studierenden, Open Source."
 				title="TUM Campus App"
 			/>

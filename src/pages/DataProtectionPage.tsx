@@ -178,7 +178,7 @@ export default function DataProtection() {
 								</p>
 								<ul className="list-disc list-inside space-y-2 ml-4 text-ink-2">
 									<li>Ihr vollständiger Name</li>
-									<li>Ihre TUM-Kennung (z. B. „go42tum")</li>
+									<li>Ihre TUM-Kennung (z. B. "go42tum")</li>
 								</ul>
 								<div className="border-l-2 border-line pl-4">
 									<p className="text-ink-2">

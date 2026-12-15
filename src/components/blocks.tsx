@@ -44,7 +44,7 @@ export const EventRow = ({
 			<span className={cn("block font-semibold whitespace-nowrap", upcoming ? "text-brand-ink" : "text-ink")}>
 				{format(event.startTimestamp, "d. MMM yyyy", { locale: de })}
 			</span>
-			{format(event.startTimestamp, "EEEEEE", { locale: de })}, {time(event.startTimestamp)}–
+			{format(event.startTimestamp, "EEEEEE", { locale: de })}, {time(event.startTimestamp)}-
 			{time(event.endTimestamp)}
 		</p>
 		<div className="min-w-0">
@@ -101,7 +101,7 @@ export const PersonRow = ({ person }: { person: Person }) => (
 			<p className="truncate font-semibold text-ink">{person.name}</p>
 			<p className="text-sm text-ink-3">
 				{person.role}
-				{person.project && ` · ${person.project}`}
+				{person.project && `, ${person.project}`}
 			</p>
 		</div>
 		{person.github && (

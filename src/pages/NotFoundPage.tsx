@@ -28,7 +28,7 @@ export default function NotFoundPage() {
 			<div className="mt-6">
 				<Btn to="/">Zur Startseite</Btn>
 			</div>
-			<ul className="mt-10 max-w-md border-t-[1.5px] border-rule">
+			<ul className="mt-8 max-w-md border-t-[1.5px] border-rule">
 				{PAGES.map((p) => (
 					<li className="border-b border-line" key={p.to}>
 						<Link className="block py-2.5 text-ink hover:text-brand-ink hover:underline" to={p.to}>

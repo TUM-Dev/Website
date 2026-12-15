@@ -14,7 +14,7 @@ const TIMELINE = [
 		year: "2021",
 	},
 	{
-		body: "Campus App, NavigaTUM, TUM.live und mehr – über 20.000 aktive Nutzer:innen, ehrenamtlich entwickelt.",
+		body: "Campus App, NavigaTUM, TUM.live und mehr, mit über 20.000 aktiven Nutzer:innen. Alles ehrenamtlich.",
 		year: "Heute",
 	},
 ];
@@ -117,7 +117,7 @@ export default function AboutPage() {
 				<ProjectStory
 					contact="app@tum.de"
 					image={<PhoneShot className="mx-auto w-full max-w-[220px]" />}
-					meta="Campus App · seit 2011"
+					meta="Campus App, seit 2011"
 					title="Vom Infoportal zur Campus-Plattform"
 				>
 					<p>
@@ -138,7 +138,7 @@ export default function AboutPage() {
 							trimTop={6.2}
 						/>
 					}
-					meta="NavigaTUM · seit 2021"
+					meta="NavigaTUM, seit 2021"
 					title="Räume finden, ohne zu suchen"
 				>
 					<p>
@@ -165,7 +165,7 @@ export default function AboutPage() {
 					<p>
 						Der Streaming-Dienst der School of Computation, Information and Technology
 						zeichnet Vorlesungen in ausgestatteten Räumen automatisch auf, darunter MW0001,
-						MW2001, MI HS 1–3 und das Audimax.
+						MW2001, MI HS 1 bis 3 und das Audimax.
 					</p>
 					<p>
 						Lehrende stellen vor dem Semester ihre Präferenzen ein, den Rest erledigt das

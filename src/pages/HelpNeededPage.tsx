@@ -64,7 +64,7 @@ export default function HelpNeededPage() {
 				}
 				title="Woran du mitarbeiten kannst"
 			>
-				{state.status === "loading" && <p className="text-ink-3">Lädt …</p>}
+				{state.status === "loading" && <p className="text-ink-3">Lädt...</p>}
 				{state.status === "error" && (
 					<p className="text-ink-2">
 						Die Liste konnte gerade nicht geladen werden. Alle Projekte findest du auch direkt

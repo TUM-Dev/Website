@@ -33,7 +33,7 @@ export const Header = () => {
 	return (
 		<header className="border-b border-line bg-page">
 			<Container className="flex h-[60px] items-center justify-between gap-4">
-				<Link aria-label="Open Source @ TUM – Startseite" className="shrink-0" to="/">
+				<Link aria-label="Open Source @ TUM, zur Startseite" className="shrink-0" to="/">
 					<Logo height={40} />
 				</Link>
 				<nav aria-label="Hauptnavigation" className="hidden items-center gap-0.5 lg:flex">

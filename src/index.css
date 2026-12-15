@@ -74,14 +74,14 @@
 		color-scheme: light;
 	}
 	.dark {
-		--page: #121212;
-		--surface: #1d1d1d;
-		--line: #2c2c2c;
-		--line-strong: #4a4a4a;
-		--rule: #e8e8e8;
-		--ink: #f0f0f0;
-		--ink-2: #c2c2c2;
-		--ink-3: #9a9a9a;
+		--page: #0b1420; /* TUM navy, darkened */
+		--surface: #13202f;
+		--line: #22324a;
+		--line-strong: #3d5272;
+		--rule: #dde6f0;
+		--ink: #eef2f7;
+		--ink-2: #c0cad6;
+		--ink-3: #8e9bb0;
 		--brand: #3070b3;
 		--brand-hover: #14519a;
 		--brand-ink: #73a7e6;

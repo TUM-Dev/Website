@@ -1,4 +1,5 @@
 import { useTheme } from "next-themes";
+import { Link } from "react-router-dom";
 import { EventRow, PersonRow, PhoneShot } from "@/components/blocks";
 import {
 	Btn,
@@ -55,10 +56,20 @@ function ProjectEntry({ project, repo }: { project: Project; repo?: Repo }) {
 				</a>
 			</h3>
 			<p className="mt-1 text-ink-2">{project.what}</p>
-			<p className="num mt-2 text-sm text-ink-3">
-				{project.stack.join(" · ")}
-				{repo && ` · ${repo.stars} Sterne · ${repo.openIssues} offene Issues`}
-			</p>
+			<p className="mt-2 text-sm text-ink-3">{project.stack.join(", ")}</p>
+			{repo && (
+				<p className="num text-sm text-ink-3">
+					{repo.stars} Sterne,{" "}
+					<a
+						className="text-brand-ink underline"
+						href={`${repo.url}/issues`}
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						{repo.openIssues} offene Issues
+					</a>
+				</p>
+			)}
 		</article>
 	);
 }
@@ -96,28 +107,10 @@ function MoreRepos({ repos }: { repos: Repo[] }) {
 	);
 }
 
-const STEPS = [
-	{
-		body: "Bei der Coding Night sitzen wir zusammen, bauen an unseren Projekten und helfen uns gegenseitig. Einsteiger:innen sind ausdrücklich willkommen.",
-		link: { label: "Nächste Termine", to: "/#termine" },
-		title: "Komm vorbei",
-	},
-	{
-		body: "Alles liegt offen auf GitHub. Wir suchen mit dir ein erstes Issue, das zu dir passt – egal ob Rust, Go, Flutter oder Web.",
-		link: { label: "Offene Issues", to: "/mitmachen" },
-		title: "Such dir ein Issue",
-	},
-	{
-		body: "Nach dem Review landet dein Code in Apps, die Studierende jeden Tag benutzen.",
-		link: { label: "Was wir betreiben", to: "/about" },
-		title: "Bring es live",
-	},
-];
-
 const CODING_NIGHT = [
-	{ label: "Wann", text: "Abends, meist 19–22 Uhr" },
+	{ label: "Wann", text: "Abends, meist 19 bis 22 Uhr" },
 	{ label: "Wo", text: "Karlstraße 45, 5. Stock" },
-	{ label: "Mitbringen", text: "Laptop – und ein Projekt, einen Bug oder eine Idee" },
+	{ label: "Mitbringen", text: "Laptop und ein Projekt, einen Bug oder eine Idee" },
 	{ label: "Anmeldung", text: "Keine. Einfach vorbeikommen." },
 ];
 
@@ -163,7 +156,7 @@ function Events() {
 			<div>
 				<SectionHead as="h3" title="Zuletzt" />
 				<div className="-mt-6">
-					{events.status === "loading" && <p className="py-3 text-ink-3">Lädt …</p>}
+					{events.status === "loading" && <p className="py-3 text-ink-3">Lädt...</p>}
 					{events.status !== "loading" &&
 						(past.length > 0 ? (
 							past.map((e) => <EventRow event={e} key={e.title + e.startTimestamp} />)
@@ -216,17 +209,22 @@ export default function HomePage() {
 				}
 				aside={
 					<figure>
-						<img
-							alt="Das Team abends auf Liegestühlen im Park"
-							className="aspect-[3/2] w-full rounded-ui object-cover"
-							src={HERO_PHOTO}
-						/>
+						<div className="relative">
+							<img
+								alt="Das Team abends auf Liegestühlen im Park"
+								className="aspect-[3/2] w-full rounded-ui object-cover"
+								src={HERO_PHOTO}
+							/>
+							<p className="absolute top-3 left-3 rounded-ui bg-brand px-2.5 py-1 text-sm font-semibold text-white">
+								Einsteiger:innen willkommen
+							</p>
+						</div>
 						<figcaption className="mt-2 text-sm text-ink-3">
-							Einmal im Monat: Team-Meeting – Ideen, Probleme, Fortschritt
+							Einmal im Monat: Team-Meeting mit Ideen, Problemen und Fortschritt
 						</figcaption>
 					</figure>
 				}
-				lead="Wir sind Studierende und entwickeln NavigaTUM, TUM.live und die Campus App, die seit 2011 läuft und heute über 20.000 Leute aktiv nutzen. Alles Open Source, alles in unserer Freizeit. Einsteiger:innen sind willkommen."
+				lead="Wir sind Studierende und bauen NavigaTUM, TUM.live und die Campus App. Open Source, in unserer Freizeit."
 				title="Bau mit uns an Software für die ganze TUM"
 			/>
 
@@ -234,8 +232,8 @@ export default function HomePage() {
 				action={<TextLink to="/mitmachen">Alle Projekte</TextLink>}
 				caption={
 					repos.status === "ok"
-						? `Echte Produkte mit echten Nutzer:innen. ${repoList.length} aktive Repositories, ${openIssues} offene Issues.`
-						: "Echte Produkte mit echten Nutzer:innen, alle Open Source."
+						? `Echte Produkte, allein die Campus App nutzen seit 2011 über 20.000 Leute. ${repoList.length} aktive Repositories, ${openIssues} offene Issues.`
+						: "Echte Produkte, allein die Campus App nutzen seit 2011 über 20.000 Leute."
 				}
 				id="projekte"
 				title="Woran wir bauen"
@@ -248,24 +246,24 @@ export default function HomePage() {
 				<MoreRepos repos={repoList.filter((r) => !featured.some((p) => p.repo === r.name))} />
 			</Section>
 
-			<Section
-				caption="Du brauchst keine Erfahrung mit unseren Projekten. Design, Hardware und Events zählen genauso wie Code."
-				id="einstieg"
-				title="So steigst du ein"
-			>
-				<ol className="grid gap-x-8 gap-y-6 md:grid-cols-3">
-					{STEPS.map((s, i) => (
-						<li key={s.title}>
-							<h3 className="font-sans text-base font-semibold">
-								<span className="num text-ink-3">{i + 1}.</span> {s.title}
-							</h3>
-							<p className="mt-1 text-ink-2">{s.body}</p>
-							<TextLink className="mt-2 inline-block" to={s.link.to}>
-								{s.link.label}
-							</TextLink>
-						</li>
-					))}
-				</ol>
+			<Section id="einstieg" narrow title="So steigst du ein">
+				<p className="text-[17px] leading-relaxed text-ink-2">
+					Komm zur{" "}
+					<Link className="text-brand-ink underline" to="/#termine">
+						nächsten Coding Night
+					</Link>
+					. Dort sitzen wir zusammen, bauen an unseren Projekten und helfen uns gegenseitig. Mit
+					dir suchen wir ein erstes{" "}
+					<Link className="text-brand-ink underline" to="/mitmachen">
+						Issue
+					</Link>
+					, das zu dir passt, egal ob Rust, Go, Flutter oder Web. Nach dem Review landet dein
+					Code in Apps, die Studierende jeden Tag benutzen.
+				</p>
+				<p className="mt-3 text-ink-2">
+					Erfahrung mit unseren Projekten brauchst du nicht. Design, Hardware und Events zählen
+					genauso wie Code.
+				</p>
 			</Section>
 
 			<Section

@@ -81,7 +81,7 @@ export interface Photo {
 export const GALLERY: Photo[] = [
 	{
 		alt: "Das Team abends auf Liegestühlen im Park",
-		caption: "Einmal im Monat: Team-Meeting – Ideen, Probleme, Fortschritt",
+		caption: "Einmal im Monat: Team-Meeting mit Ideen, Problemen und Fortschritt",
 		src: "/events/tunix25.webp",
 	},
 	{
@@ -91,7 +91,7 @@ export const GALLERY: Photo[] = [
 	},
 	{
 		alt: "Selbstgebaute Photobox mit Leuten davor",
-		caption: "Die Photobox für die Unity – selbst gebaut",
+		caption: "Die Photobox für die Unity, selbst gebaut",
 		src: "/events/photobox25.webp",
 	},
 	{
@@ -101,7 +101,7 @@ export const GALLERY: Photo[] = [
 	},
 	{
 		alt: "Präsentation mit dem CIO der TUM",
-		caption: "Projekte vorstellen – hier mit dem CIO beim iPraktikum",
+		caption: "Projekte vorstellen, hier mit dem CIO beim iPraktikum",
 		src: "/events/ipraktikum23.webp",
 	},
 	{
@@ -111,7 +111,7 @@ export const GALLERY: Photo[] = [
 	},
 	{
 		alt: "Team-Event beim GARNIX",
-		caption: "Und manchmal einfach zusammen draußen sitzen – GARNIX",
+		caption: "Und manchmal einfach zusammen draußen sitzen, hier beim GARNIX",
 		src: "/events/garnix25.webp",
 	},
 	{ alt: "Sticker von Open Source @ TUM", caption: "Und natürlich: Sticker", src: "/events/stickers2.webp" },
